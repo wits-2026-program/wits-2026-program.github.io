@@ -18,3 +18,22 @@
 @media(max-width:900px){.official-logo{width:155px}.header-inner{gap:24px}}
 @media(max-width:680px){.official-logo{width:136px}.brand{gap:9px}.brand-year{padding-left:9px;font-size:18px}.official-link{font-size:12px;min-height:40px}.header-inner{gap:14px}.site-footer>a{display:inline-block;margin-top:8px}.header-inner .brand,.header-actions{margin-top:12px;margin-bottom:1px}}
 
+
+/* Talk titles and panel participants stay readable at narrow widths. */
+.event-card.detailed-event{display:block}
+.detailed-event .event-heading{display:flex;align-items:center;gap:14px}
+.detailed-event .event-heading h3{flex:1;min-width:0;font-size:16px;line-height:1.5;font-weight:550;margin:0;color:#285084}
+.detailed-event .event-heading .save-button{flex-shrink:0}
+.detailed-event .event-details{padding:4px 0 0 49px;overflow-wrap:anywhere}
+.event-details .event-topic{font-size:15px;line-height:1.6;font-weight:550;color:#285084;margin:0 0 12px}
+.event-participants{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:14px}
+.event-participants li{display:grid;gap:3px;font-size:13px;line-height:1.6;color:#556a80}
+.event-participants strong{font-size:14px;font-weight:600;color:#345577}
+.detailed-event .event-details .mobile-room{display:none}
+@media(max-width:600px){
+  .detailed-event .event-heading{gap:10px}
+  .detailed-event .event-heading h3{font-size:15px}
+  .detailed-event .event-details{padding:10px 0 0}
+  .detailed-event .event-details .mobile-room{display:block;margin-top:14px}
+  .detailed-event .event-details .mobile-room:before{content:none}
+}

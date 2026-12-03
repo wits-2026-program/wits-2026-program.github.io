@@ -2288,7 +2288,8 @@
       "kind": "keynote",
       "room": null,
       "speaker": "Alexander Tuzhilin",
-      "note": "Leonard N. Stern Professor, Stern School of Business, NYU"
+      "note": "Leonard N. Stern Professor, Stern School of Business, NYU",
+      "subtitle": "The Future of Design Science Research in the Age of AI: A Personal Perspective"
     },
     {
       "id": "coffee-2",
@@ -2361,7 +2362,26 @@
       "end": "14:20",
       "title": "Industry Panel",
       "kind": "event",
-      "room": "Room TBD"
+      "room": "Room TBD",
+      "subtitle": "From Pilot to Scale: Embedding AI on the Frontlines of Digital Transformation",
+      "participants": [
+        {
+          "name": "Filipe Marques",
+          "title": "Head of Data, AI & Tech Hub, Corporate IT Enterprise Core Platforms, Siemens"
+        },
+        {
+          "name": "Julien Guichandut",
+          "title": "Senior Director, Data Management and Platform, Louis Dreyfus Company"
+        },
+        {
+          "name": "Guilhaume Leroy-Meline",
+          "title": "IBM Distinguished Engineer and CTO Strategic Partnerships for IBM Consulting in France"
+        },
+        {
+          "name": "Louis-David Benyayer",
+          "title": "AI Initiatives Coordinator and Associate Professor, ESCP Business School"
+        }
+      ]
     },
     {
       "id": "coffee-5",

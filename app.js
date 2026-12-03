@@ -62,7 +62,7 @@
   const normalize = value => String(value).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
   const queryTokens = () => normalize(state.query).split(/\s+/).filter(Boolean);
   const match = value => queryTokens().every(token => normalize(value).includes(token));
-  const sessionText = s => [s.title,s.code,s.chair,s.speaker,s.note,s.room,s.track && `Track ${s.track}`,s.date].filter(Boolean).join(' ');
+  const sessionText = s => [s.title,s.subtitle,s.code,s.chair,s.speaker,s.note,s.room,s.track && `Track ${s.track}`,s.date,...(s.participants||[]).flatMap(p=>[p.name,p.title])].filter(Boolean).join(' ');
   const paperText = p => [p.title,...p.authors,...p.presenters,p.discussant].filter(Boolean).join(' ');
   function highlighted(value) {
     const tokens = state.query.trim().split(/\s+/).filter(Boolean).sort((a,b)=>b.length-a.length);
@@ -113,11 +113,19 @@
     return `<article class="session-card track-${s.track.toLowerCase()} ${saved.has(s.id)?'is-saved':''}" id="${s.id}"><div class="session-top"><span class="track-badge">${t('track')} ${s.track}</span><span class="session-code">${t('session')} ${s.code}</span>${saveButton(s.id,s.title)}</div><div class="session-main"><h3>${highlighted(s.title)}</h3><div class="session-meta"><span>${icon('pin')}${t('room')}</span><span>${esc(kind(s))}</span></div><p class="session-chair">${t('chair')} <strong>${highlighted(s.chair)}</strong></p></div><div class="session-footer"><button class="expand-button" data-action="expand" data-id="${s.id}" aria-controls="papers-${s.id}" aria-expanded="${expanded}">${icon('paper')}<span>${t('viewPapers')} ${n} ${t(s.kind==='dissertation'?(n===1?'dissertationItem':'dissertationItems'):(n===1?'paper':'papers'))}</span>${s.visiblePapers.some(p=>p.nominated)?`<span class="tiny-award" title="${t('nomination')}">${icon('award')}</span>`:''}<span>${icon('chevron')}</span></button><div class="paper-list" id="papers-${s.id}" ${expanded?'':'hidden'}>${s.visiblePapers.map(paperHtml).join('')}</div></div></article>`;
   }
   function eventHtml(s) {
-    const eventIcon=s.kind==='transport'?'bus':s.kind==='break'?'cup':s.kind==='keynote'?'mic':s.kind==='demo'?'paper':s.kind==='social'?'people':s.id==='lunch-awards'?'award':'calendar';
-    const special=s.kind==='keynote'||s.kind==='demo';
-    const subtitle=[s.speaker?`<strong>${highlighted(s.speaker)}</strong>`:'',s.note?highlighted(s.note):'',s.chair?`${t('chair')}: ${highlighted(s.chair)}`:''].filter(Boolean).join('<br>');
+    const eventIcon=s.kind==='transport'?'bus':s.kind==='break'?'cup':s.kind==='keynote'?'mic':s.kind==='demo'?'paper':s.kind==='social'||s.id==='panel'?'people':s.id==='lunch-awards'?'award':'calendar';
+    const special=s.kind==='keynote'||s.kind==='demo'||s.id==='panel';
+    const detailed=!!(s.subtitle||s.participants?.length);
+    const speakerInfo=[s.speaker?`<strong>${highlighted(s.speaker)}</strong>`:'',s.note?highlighted(s.note):'',s.chair?`${t('chair')}: ${highlighted(s.chair)}`:''].filter(Boolean).join('<br>');
+    const participants=s.participants?.length?`<ul class="event-participants" aria-label="Participants">${s.participants.map(p=>`<li><strong>${highlighted(p.name)}</strong><span>${highlighted(p.title)}</span></li>`).join('')}</ul>`:'';
     const expanded=isExpanded(s);
-    return `<div class="event-wrapper" id="${s.id}"><article class="event-card ${special?'feature-event':''} ${s.kind==='break'?'break-event':''} ${s.kind==='transport'?'transport-event':''}"><span class="event-icon">${icon(eventIcon)}</span><div class="event-details"><h3>${highlighted(s.title)}</h3>${subtitle?`<p>${subtitle}</p>`:''}${s.room?`<p class="mobile-room">${t('room')}</p>`:''}${s.papers?`<button class="event-expand" data-action="expand" data-id="${s.id}" aria-controls="papers-${s.id}" aria-expanded="${expanded}">${t('viewPapers')} ${s.visiblePapers.length} ${t('presentations')}${icon('chevron')}</button>`:''}</div>${s.room?`<span class="room-label">${t('room')}</span>`:''}${saveButton(s.id,s.title)}</article>${s.papers?`<div class="paper-list" id="papers-${s.id}" ${expanded?'':'hidden'}>${s.visiblePapers.map(paperHtml).join('')}</div>`:''}</div>`;
+    const heading=`<h3>${highlighted(s.title)}</h3>`;
+    const eventIconHtml=`<span class="event-icon">${icon(eventIcon)}</span>`;
+    const room=s.room?`<span class="room-label">${t('room')}</span>`:'';
+    const save=saveButton(s.id,s.title);
+    const details=`<div class="event-details">${detailed?'':heading}${s.subtitle?`<p class="event-topic">${highlighted(s.subtitle)}</p>`:''}${speakerInfo?`<p>${speakerInfo}</p>`:''}${participants}${s.room?`<p class="mobile-room">${t('room')}</p>`:''}${s.papers?`<button class="event-expand" data-action="expand" data-id="${s.id}" aria-controls="papers-${s.id}" aria-expanded="${expanded}">${t('viewPapers')} ${s.visiblePapers.length} ${t('presentations')}${icon('chevron')}</button>`:''}</div>`;
+    const content=detailed?`<div class="event-heading">${eventIconHtml}${heading}${room}${save}</div>${details}`:`${eventIconHtml}${details}${room}${save}`;
+    return `<div class="event-wrapper" id="${s.id}"><article class="event-card ${detailed?'detailed-event':''} ${special?'feature-event':''} ${s.kind==='break'?'break-event':''} ${s.kind==='transport'?'transport-event':''}">${content}</article>${s.papers?`<div class="paper-list" id="papers-${s.id}" ${expanded?'':'hidden'}>${s.visiblePapers.map(paperHtml).join('')}</div>`:''}</div>`;
   }
   function renderFilters() {
     $('#track-options').innerHTML=['all','A','B','C','D'].map(track=>`<button class="track-option ${track==='all'?'':'track-'+track.toLowerCase()}" data-action="track" data-track="${track}" aria-pressed="${state.track===track}"><span class="track-symbol ${track==='all'?'track-all':''}">${track==='all'?icon('grid'):track}</span><span>${track==='all'?t('allTracks'):t('track')+' '+track}</span><span class="track-number">${track==='all'?28:7}</span></button>`).join('');
@@ -221,7 +229,7 @@
     const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//WITS 2026//Conference Program//EN','CALSCALE:GREGORIAN','METHOD:PUBLISH','X-WR-CALNAME:WITS 2026 — My schedule','X-WR-TIMEZONE:Europe/Lisbon'];
     for(const s of selected) {
       const selectedPapers=(s.papers||[]).filter(p=>saved.has(s.id)||saved.has(p.id));
-      const description=[s.chair?`Chair: ${s.chair}`:'',s.speaker||'',s.note||'',...selectedPapers.map(p=>`${p.title}\nAuthors: ${p.authors.join(', ')}${p.discussant?'\nDiscussant: '+p.discussant:''}`),selectedPapers.length?'Times refer to the whole session; individual presentation times are not specified.':''].filter(Boolean).join('\n\n');
+      const description=[s.subtitle||'',s.chair?`Chair: ${s.chair}`:'',s.speaker||'',s.note||'',...(s.participants||[]).map(p=>`${p.name} — ${p.title}`),...selectedPapers.map(p=>`${p.title}\nAuthors: ${p.authors.join(', ')}${p.discussant?'\nDiscussant: '+p.discussant:''}`),selectedPapers.length?'Times refer to the whole session; individual presentation times are not specified.':''].filter(Boolean).join('\n\n');
       lines.push('BEGIN:VEVENT',`UID:${s.id}@wits2026.program`,`DTSTAMP:${now}`,`DTSTART:${stamp(s.date,s.start)}`);
       if(s.end)lines.push(`DTEND:${stamp(s.date,s.end)}`);
       lines.push(`SUMMARY:${escapeIcs('WITS 2026 · '+(s.code?s.code+': ':'')+s.title)}`,`LOCATION:${escapeIcs(s.kind==='transport'?'Nova SBE, Carcavelos Campus':s.id==='reception'||s.id==='registration-0'||s.id==='social'?'Location TBD':`${s.room||'Location TBD'}, Nova SBE, Carcavelos Campus`)}`,`DESCRIPTION:${escapeIcs(description)}`,'END:VEVENT');
