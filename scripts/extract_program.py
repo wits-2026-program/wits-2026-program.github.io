@@ -70,7 +70,8 @@ def times(value):
 
 def room_in(value):
     match = re.search(r"\(([^();]+)", value)
-    return match[1].strip() if match else None
+    value = match[1].strip() if match else None
+    return "D-139" if value == "D139" else value
 
 
 def extract(path, previous):
@@ -111,6 +112,9 @@ def extract(path, previous):
             if field in old_events.get(eid, {}):
                 current[field] = old_events[eid][field]
         current.update(details)
+        old = old_events.get(eid, {})
+        if old.get("locationUrl") and old.get("room") == current.get("room"):
+            current["locationUrl"] = old["locationUrl"]
         events.append(current)
 
     for row in table.findall("w:tr", NS):

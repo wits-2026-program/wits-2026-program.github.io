@@ -90,7 +90,11 @@
     const place=s.room||s.location||(s.code?t('room'):null);
     if(!place)return '';
     const label=/^D-?\d+$/i.test(place)?`Room ${place}`:place;
-    return `<span class="location-badge" aria-label="${esc('Location: '+place)}">${icon('pin')}<span class="location-text">${highlighted(label)}</span></span>`;
+    const content=`${icon('pin')}<span class="location-text">${highlighted(label)}</span>`;
+    if(/^https?:\/\//i.test(s.locationUrl||'')) {
+      return `<a class="location-badge location-link" href="${esc(s.locationUrl)}" target="_blank" rel="noopener noreferrer" aria-label="${esc('View map for '+place+' (opens in a new tab)')}" title="View map (opens in a new tab)">${content}</a>`;
+    }
+    return `<span class="location-badge" aria-label="${esc('Location: '+place)}">${content}</span>`;
   }
   const nomineeBadge = () => `<span class="nominee-badge">${icon('award')}${t('nomination')}</span>`;
   function filteredItems() {

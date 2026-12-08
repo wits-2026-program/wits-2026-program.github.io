@@ -2233,7 +2233,7 @@
       "end": "14:30",
       "title": "Keynote Speech",
       "kind": "keynote",
-      "room": "D139",
+      "room": "D-139",
       "subtitle": "The Future of Design Science Research in the Age of AI: A Personal Perspective",
       "speaker": "Alexander Tuzhilin",
       "note": "Leonard N. Stern Professor, Stern School of Business, NYU"
@@ -2283,7 +2283,8 @@
       "kind": "social",
       "room": "Marina de Cascais",
       "location": "Marina de Cascais",
-      "note": "Buses depart from the Hovione Atrium at 6:35 p.m."
+      "note": "Buses depart from the Hovione Atrium at 6:35 p.m.",
+      "locationUrl": "https://www.marinacascais.com/en/mapa-da-marina"
     },
     {
       "id": "bus-18",
@@ -2338,7 +2339,7 @@
       "end": "14:30",
       "title": "Industry Panel",
       "kind": "event",
-      "room": "D139",
+      "room": "D-139",
       "subtitle": "From Pilot to Scale: Embedding AI on the Frontlines of Digital Transformation",
       "participants": [
         {

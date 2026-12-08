@@ -36,7 +36,7 @@
 }
 
 /* A consistent, high-contrast location marker beside the event title. */
-.location-badge,.arrival-item .location-badge{display:inline-flex;align-items:center;gap:6px;max-width:100%;padding:5px 9px;border:1px solid #cbdceb;border-radius:6px;background:#f0f5fa;color:#284f73;font-size:14px;font-weight:600;line-height:1.4;vertical-align:middle;margin:0}
+.location-badge,.arrival-item .location-badge{display:inline-flex;align-items:center;gap:6px;max-width:100%;padding:5px 9px;border:1px solid #cbdceb;border-radius:6px;background:#f0f5fa;color:#284f73;font-size:13px;font-weight:600;line-height:1.4;vertical-align:middle;margin:0}
 .location-badge svg{width:15px;height:15px;flex-shrink:0;stroke-width:1.8;color:#4d7194}
 .location-badge .location-text{display:block;min-width:0;margin:0;font:inherit;color:inherit;overflow-wrap:anywhere}
 .session-meta>.location-badge{gap:6px}
@@ -49,3 +49,7 @@
 .arrival-item>div{flex:1;min-width:0}
 .arrival-meta{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;margin-top:7px}
 .arrival-item .arrival-time{margin:0}
+
+.location-link .location-text{text-decoration:underline;text-underline-offset:3px;text-decoration-color:#94acc3}
+.location-link:hover{background:#e7eff8;border-color:#9bb9d5;color:#1c4268}
+.location-link:hover .location-text{text-decoration-color:currentColor}

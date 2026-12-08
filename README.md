@@ -18,6 +18,8 @@ This is a static website: no package installation or build step is required. For
 
 Edit `program.json` to update activity titles, paper details, times, or rooms. Commit the change to `main`, wait for the GitHub Pages deployment to finish, and refresh the website. The page fetches this file on each load with browser caching disabled; there is no second data file to maintain.
 
+An event can include `locationUrl` to make its location label a link to a venue or map.
+
 For keynote and panel events, `subtitle` holds the talk title or panel theme. The `participants` array lists each participant’s `name` and `title` (position and organization); these details appear on the event card, in search results, and in calendar exports.
 
 The extractor in `scripts/extract_program.py` updates `program.json` from the timetable with `python scripts/extract_program.py /path/to/program.docx` (requires lxml). It reads session dates, times, rooms, papers and presenter markings from the document; `--base` and `--output` can be used for a separate review copy. It keeps existing paper IDs and the separately supplied keynote/panel details. `retiredPaperIds` prevents old bookmarks from being reassigned to different papers. Review the generated data before publishing: source-backed details, including discussants, are replaced by the new document.
