@@ -1,7 +1,7 @@
 {
   "title": "36th Workshop on Information Technologies and Systems",
   "shortTitle": "WITS 2026",
-  "version": "v3",
+  "version": "v2.2",
   "venue": "Nova School of Business and Economics",
   "campus": "Carcavelos Campus",
   "location": "Lisbon, Portugal",
@@ -21,7 +21,7 @@
       "start": "08:30",
       "end": "09:50",
       "track": "A",
-      "room": "Room TBD",
+      "room": "D-104",
       "kind": "dissertation",
       "papers": [
         {
@@ -87,7 +87,7 @@
       "start": "08:30",
       "end": "09:50",
       "track": "B",
-      "room": "Room TBD",
+      "room": "D-105",
       "kind": "complete",
       "papers": [
         {
@@ -162,7 +162,7 @@
       "start": "08:30",
       "end": "09:50",
       "track": "C",
-      "room": "Room TBD",
+      "room": "D-106",
       "kind": "complete",
       "papers": [
         {
@@ -232,12 +232,12 @@
       "id": "session-1d",
       "code": "1D",
       "title": "Agentic AI Systems: Design, Governance & Evaluation",
-      "chair": "Zhuoyi Peng",
+      "chair": "Austin Cheung",
       "date": "2026-12-17",
       "start": "08:30",
       "end": "09:50",
       "track": "D",
-      "room": "Room TBD",
+      "room": "D-107",
       "kind": "complete",
       "papers": [
         {
@@ -253,7 +253,7 @@
             "Donald Berndt",
             "Thomas Stablein"
           ],
-          "discussant": "Zhuoyi Peng",
+          "discussant": "Austin Cheung",
           "nominated": false,
           "kind": "complete"
         },
@@ -297,7 +297,7 @@
             "Yi Yang"
           ],
           "presenters": [
-            "Zhuoyi Peng"
+            "Austin Cheung"
           ],
           "discussant": "Hongzhe Zhang",
           "nominated": false,
@@ -314,7 +314,7 @@
       "start": "10:10",
       "end": "11:50",
       "track": "A",
-      "room": "Room TBD",
+      "room": "D-104",
       "kind": "complete",
       "papers": [
         {
@@ -339,7 +339,9 @@
             "Taijun Kang",
             "Hee-Woong Kim"
           ],
-          "presenters": [],
+          "presenters": [
+            "Jaehui Kim"
+          ],
           "discussant": "Tomer Geva",
           "nominated": false,
           "kind": "complete"
@@ -396,12 +398,12 @@
       "id": "session-2b",
       "code": "2B",
       "title": "Human-AI Collaboration & Collective Judgment",
-      "chair": "Wanxue Dong",
+      "chair": "Eaman Jahani",
       "date": "2026-12-17",
       "start": "10:10",
       "end": "11:50",
       "track": "B",
-      "room": "Room TBD",
+      "room": "D-105",
       "kind": "complete",
       "papers": [
         {
@@ -439,20 +441,6 @@
           "presenters": [
             "Eaman Jahani"
           ],
-          "discussant": "Wanxue Dong",
-          "nominated": false,
-          "kind": "complete"
-        },
-        {
-          "id": "paper-2b-4",
-          "title": "Detecting Failures of the Wisdom of Crowds in Human Decision Making",
-          "authors": [
-            "Xintong Lu",
-            "Wanxue Dong"
-          ],
-          "presenters": [
-            "Wanxue Dong"
-          ],
           "discussant": "Jingyi Sun",
           "nominated": false,
           "kind": "complete"
@@ -468,7 +456,7 @@
       "start": "10:10",
       "end": "11:50",
       "track": "C",
-      "room": "Room TBD",
+      "room": "D-106",
       "kind": "complete",
       "papers": [
         {
@@ -558,7 +546,7 @@
       "start": "10:10",
       "end": "11:50",
       "track": "D",
-      "room": "Room TBD",
+      "room": "D-107",
       "kind": "complete",
       "papers": [
         {
@@ -582,7 +570,9 @@
             "Kiran Garimella",
             "Shivendu Shivendu"
           ],
-          "presenters": [],
+          "presenters": [
+            "Kiran Garimella"
+          ],
           "discussant": "Sanaz Kakavand",
           "nominated": false,
           "kind": "complete"
@@ -643,7 +633,7 @@
       "start": "14:50",
       "end": "15:50",
       "track": "A",
-      "room": "Room TBD",
+      "room": "D-104",
       "kind": "complete",
       "papers": [
         {
@@ -704,7 +694,7 @@
       "start": "14:50",
       "end": "15:50",
       "track": "B",
-      "room": "Room TBD",
+      "room": "D-105",
       "kind": "complete",
       "papers": [
         {
@@ -735,7 +725,7 @@
           "presenters": [
             "Shujing Sun"
           ],
-          "discussant": "Yu Jeffrey Hu",
+          "discussant": "Jeffrey Yu Hu",
           "nominated": false,
           "kind": "complete"
         },
@@ -765,7 +755,7 @@
       "start": "14:50",
       "end": "15:50",
       "track": "C",
-      "room": "Room TBD",
+      "room": "D-106",
       "kind": "complete",
       "papers": [
         {
@@ -820,27 +810,24 @@
     {
       "id": "session-3d",
       "code": "3D",
-      "title": "GenAI for Learning & Creative Content",
-      "chair": "Yumei He",
+      "title": "GenAI for Collaboration & Creative Content",
+      "chair": "Jingyi Yang",
       "date": "2026-12-17",
       "start": "14:50",
       "end": "15:50",
       "track": "D",
-      "room": "Room TBD",
+      "room": "D-107",
       "kind": "complete",
       "papers": [
         {
-          "id": "paper-3d-1",
-          "title": "Multimodal Cognitive Conflict in Image Generation: From Production Origins to Governance Solution for Multimedia Learning",
+          "id": "paper-3d-4",
+          "title": "Behavioral Drivers of the Jagged Frontier in Human-AI Collaboration",
           "authors": [
-            "Jie Chen",
-            "Yue Guo",
-            "Hong Guo",
-            "Yalin Wang",
-            "Rui Yin"
+            "Harang Ju",
+            "Sinan Aral"
           ],
           "presenters": [
-            "Jie Chen"
+            "Harang Ju"
           ],
           "discussant": "Jingyi Yang",
           "nominated": false,
@@ -856,23 +843,24 @@
           "presenters": [
             "Jingyi Yang"
           ],
-          "discussant": "Yumei He",
+          "discussant": "Harang Ju",
           "nominated": false,
           "kind": "complete"
         },
         {
-          "id": "paper-3d-3",
-          "title": "Multimodal AI Feedback Improves Teaching Quality and Student Engagement Nationwide But Unevenly",
+          "id": "paper-3d-1",
+          "title": "Multimodal Cognitive Conflict in Image Generation: From Production Origins to Governance Solution for Multimedia Learning",
           "authors": [
-            "Yumei He",
-            "Xingchen Xu",
-            "Jackson Lu",
-            "Shuhua Sun"
+            "Jie Chen",
+            "Yue Guo",
+            "Hong Guo",
+            "Yalin Wang",
+            "Rui Yin"
           ],
           "presenters": [
-            "Yumei He"
+            "Jie Chen"
           ],
-          "discussant": "Jie Chen",
+          "discussant": null,
           "nominated": false,
           "kind": "complete"
         }
@@ -887,7 +875,7 @@
       "start": "08:30",
       "end": "09:50",
       "track": "A",
-      "room": "Room TBD",
+      "room": "D-104",
       "kind": "complete",
       "papers": [
         {
@@ -961,7 +949,7 @@
       "start": "08:30",
       "end": "09:50",
       "track": "B",
-      "room": "Room TBD",
+      "room": "D-105",
       "kind": "complete",
       "papers": [
         {
@@ -1032,13 +1020,13 @@
     {
       "id": "session-4c",
       "code": "4C",
-      "title": "Privacy-Preserving Machine Learning",
+      "title": "Privacy-Preserving and Robust Machine Learning",
       "chair": "Liben Chen",
       "date": "2026-12-18",
       "start": "08:30",
       "end": "09:50",
       "track": "C",
-      "room": "Room TBD",
+      "room": "D-106",
       "kind": "complete",
       "papers": [
         {
@@ -1050,21 +1038,6 @@
           ],
           "presenters": [
             "Marios Papachristou"
-          ],
-          "discussant": "Zhihao Zhu",
-          "nominated": false,
-          "kind": "complete"
-        },
-        {
-          "id": "paper-4c-2",
-          "title": "RecShield: Output-Level Attribute Unlearning in Recommender Systems",
-          "authors": [
-            "Zhihao Zhu",
-            "Yi Yang",
-            "Yangyang Fan"
-          ],
-          "presenters": [
-            "Zhihao Zhu"
           ],
           "discussant": "Liben Chen",
           "nominated": false,
@@ -1083,6 +1056,35 @@
           "discussant": "Marios Papachristou",
           "nominated": true,
           "kind": "complete"
+        },
+        {
+          "id": "paper-4c-2",
+          "title": "RecShield: Output-Level Attribute Unlearning in Recommender Systems",
+          "authors": [
+            "Zhihao Zhu",
+            "Yi Yang",
+            "Yangyang Fan"
+          ],
+          "presenters": [
+            "Zhihao Zhu"
+          ],
+          "discussant": null,
+          "nominated": false,
+          "kind": "complete"
+        },
+        {
+          "id": "paper-4c-4",
+          "title": "Strategic Language Optimization in Financial Disclosure: Adversarial Learning for Robust Financial Risk Assessment",
+          "authors": [
+            "Hanwen Shi",
+            "Kunpeng Zhang"
+          ],
+          "presenters": [
+            "Hanwen Shi"
+          ],
+          "discussant": null,
+          "nominated": false,
+          "kind": "complete"
         }
       ]
     },
@@ -1090,28 +1092,26 @@
       "id": "session-4d",
       "code": "4D",
       "title": "AI for Operations & Urban Systems",
-      "chair": "Nidhi Kalani",
+      "chair": "Heran Ma",
       "date": "2026-12-18",
       "start": "08:30",
       "end": "09:50",
       "track": "D",
-      "room": "Room TBD",
+      "room": "D-107",
       "kind": "complete",
       "papers": [
         {
-          "id": "paper-4d-1",
-          "title": "When to Wait: Designing a Timing-Aware AI Dispatch Artifact for On-Demand Delivery Platforms",
+          "id": "paper-4d-4",
+          "title": "Who Is There and Why: Explaining Urban Crowd Anomalies",
           "authors": [
-            "Junchi Huang",
-            "Ruibin Geng",
-            "Chenhao Zhou",
-            "Yang Liu",
-            "Yixue Zhong"
+            "Nidhi Kalani",
+            "Arindam Ray",
+            "Kaushik Dutta"
           ],
           "presenters": [
-            "Junchi Huang"
+            "Nidhi Kalani"
           ],
-          "discussant": "Heran Ma",
+          "discussant": "Oliver Müller",
           "nominated": false,
           "kind": "complete"
         },
@@ -1131,6 +1131,23 @@
           "kind": "complete"
         },
         {
+          "id": "paper-4d-1",
+          "title": "When to Wait: Designing a Timing-Aware AI Dispatch Artifact for On-Demand Delivery Platforms",
+          "authors": [
+            "Junchi Huang",
+            "Ruibin Geng",
+            "Chenhao Zhou",
+            "Yang Liu",
+            "Yixue Zhong"
+          ],
+          "presenters": [
+            "Junchi Huang"
+          ],
+          "discussant": "Heran Ma",
+          "nominated": false,
+          "kind": "complete"
+        },
+        {
           "id": "paper-4d-3",
           "title": "Do People Always Comply? Behavioral Response–Aware Optimization of Epidemic Interventions",
           "authors": [
@@ -1144,21 +1161,6 @@
           "discussant": "Ruibin Geng",
           "nominated": true,
           "kind": "complete"
-        },
-        {
-          "id": "paper-4d-4",
-          "title": "Who Is There and Why: Explaining Urban Crowd Anomalies",
-          "authors": [
-            "Nidhi Kalani",
-            "Arindam Ray",
-            "Kaushik Dutta"
-          ],
-          "presenters": [
-            "Nidhi Kalani"
-          ],
-          "discussant": "Oliver Müller",
-          "nominated": false,
-          "kind": "complete"
         }
       ]
     },
@@ -1171,24 +1173,9 @@
       "start": "10:20",
       "end": "11:50",
       "track": "A",
-      "room": "Room TBD",
+      "room": "D-104",
       "kind": "short",
       "papers": [
-        {
-          "id": "paper-5a-1",
-          "title": "Governing Execution Risk in Agentic AI Systems: A Trajectory-Guided Framework for Red Teaming",
-          "authors": [
-            "Zhihao Zhu",
-            "Yi Yang",
-            "Yangyang Fan"
-          ],
-          "presenters": [
-            "Zhihao Zhu"
-          ],
-          "discussant": null,
-          "nominated": false,
-          "kind": "short"
-        },
         {
           "id": "paper-5a-2",
           "title": "Design Principles for Agentic Artificial Intelligence in Healthcare Call Centers",
@@ -1250,6 +1237,21 @@
           "discussant": null,
           "nominated": false,
           "kind": "short"
+        },
+        {
+          "id": "paper-5a-1",
+          "title": "Governing Execution Risk in Agentic AI Systems: A Trajectory-Guided Framework for Red Teaming",
+          "authors": [
+            "Zhihao Zhu",
+            "Yi Yang",
+            "Yangyang Fan"
+          ],
+          "presenters": [
+            "Zhihao Zhu"
+          ],
+          "discussant": null,
+          "nominated": false,
+          "kind": "short"
         }
       ]
     },
@@ -1262,7 +1264,7 @@
       "start": "10:20",
       "end": "11:50",
       "track": "B",
-      "room": "Room TBD",
+      "room": "D-105",
       "kind": "short",
       "papers": [
         {
@@ -1276,19 +1278,6 @@
           ],
           "presenters": [
             "Lennart Rehmer"
-          ],
-          "discussant": null,
-          "nominated": false,
-          "kind": "short"
-        },
-        {
-          "id": "paper-5b-2",
-          "title": "When the Future Explains the Past: Temporal Contamination in SHAP for Sequential Interventions",
-          "authors": [
-            "Arie Jacobi"
-          ],
-          "presenters": [
-            "Arie Jacobi"
           ],
           "discussant": null,
           "nominated": false,
@@ -1336,6 +1325,19 @@
           "discussant": null,
           "nominated": false,
           "kind": "short"
+        },
+        {
+          "id": "paper-5b-2",
+          "title": "When the Future Explains the Past: Temporal Contamination in SHAP for Sequential Interventions",
+          "authors": [
+            "Arie Jacobi"
+          ],
+          "presenters": [
+            "Arie Jacobi"
+          ],
+          "discussant": null,
+          "nominated": false,
+          "kind": "short"
         }
       ]
     },
@@ -1348,7 +1350,7 @@
       "start": "10:20",
       "end": "11:50",
       "track": "C",
-      "room": "Room TBD",
+      "room": "D-106",
       "kind": "short",
       "papers": [
         {
@@ -1440,7 +1442,7 @@
       "start": "10:20",
       "end": "11:50",
       "track": "D",
-      "room": "Room TBD",
+      "room": "D-107",
       "kind": "short",
       "papers": [
         {
@@ -1543,27 +1545,12 @@
       "title": "Theory-Driven Measurement & Content Analysis",
       "chair": "Arindam Ray",
       "date": "2026-12-18",
-      "start": "14:30",
-      "end": "15:50",
+      "start": "14:40",
+      "end": "16:00",
       "track": "A",
-      "room": "Room TBD",
+      "room": "D-104",
       "kind": "complete",
       "papers": [
-        {
-          "id": "paper-6a-1",
-          "title": "Toward Reproducible Construct Operationalization: A Metacognitive Human-Agent Partnership for Experimental Manipulation Design",
-          "authors": [
-            "Yumei He",
-            "Shuhua Sun",
-            "Timothy Rupprecht"
-          ],
-          "presenters": [
-            "Yumei He"
-          ],
-          "discussant": "Arindam Ray",
-          "nominated": false,
-          "kind": "complete"
-        },
         {
           "id": "paper-6a-2",
           "title": "How You Ask Shapes What You Get: A Theory-Seeded Measurement of Articulation in Advice-Seeking LLM Conversations",
@@ -1590,7 +1577,7 @@
           "presenters": [
             "Seokchae Yoon"
           ],
-          "discussant": "Yumei He",
+          "discussant": "Arindam Ray",
           "nominated": false,
           "kind": "complete"
         },
@@ -1618,10 +1605,10 @@
       "title": "Reliability & Verification of LLM Outputs",
       "chair": "Yining Lu",
       "date": "2026-12-18",
-      "start": "14:30",
-      "end": "15:50",
+      "start": "14:40",
+      "end": "16:00",
       "track": "B",
-      "room": "Room TBD",
+      "room": "D-105",
       "kind": "complete",
       "papers": [
         {
@@ -1691,10 +1678,10 @@
       "title": "Digital Advertising",
       "chair": "Michael Yang",
       "date": "2026-12-18",
-      "start": "14:30",
-      "end": "15:50",
+      "start": "14:40",
+      "end": "16:00",
       "track": "C",
-      "room": "Room TBD",
+      "room": "D-106",
       "kind": "complete",
       "papers": [
         {
@@ -1766,10 +1753,10 @@
       "title": "Regulation, Firms & Corporate Governance",
       "chair": "Hanhua Chen",
       "date": "2026-12-18",
-      "start": "14:30",
-      "end": "15:50",
+      "start": "14:40",
+      "end": "16:00",
       "track": "D",
-      "room": "Room TBD",
+      "room": "D-107",
       "kind": "complete",
       "papers": [
         {
@@ -1842,7 +1829,7 @@
       "start": "16:10",
       "end": "17:30",
       "track": "A",
-      "room": "Room TBD",
+      "room": "D-104",
       "kind": "complete",
       "papers": [
         {
@@ -1856,19 +1843,6 @@
             "Zeyan Li"
           ],
           "discussant": "Chieh-Jui Ho",
-          "nominated": false,
-          "kind": "complete"
-        },
-        {
-          "id": "paper-7a-2",
-          "title": "The Cost-Precision Frontier: Selecting AI Agents for Valid Inference",
-          "authors": [
-            "Michelle Vaccaro"
-          ],
-          "presenters": [
-            "Michelle Vaccaro"
-          ],
-          "discussant": "TBD",
           "nominated": false,
           "kind": "complete"
         },
@@ -1913,7 +1887,7 @@
       "start": "16:10",
       "end": "17:30",
       "track": "B",
-      "room": "Room TBD",
+      "room": "D-105",
       "kind": "complete",
       "papers": [
         {
@@ -1985,7 +1959,7 @@
       "start": "16:10",
       "end": "17:30",
       "track": "C",
-      "room": "Room TBD",
+      "room": "D-106",
       "kind": "complete",
       "papers": [
         {
@@ -2053,24 +2027,24 @@
     {
       "id": "session-7d",
       "code": "7D",
-      "title": "Feeder Workshop",
+      "title": "Selected Papers from Feeder Workshops",
       "chair": "Nishtha Langer",
       "date": "2026-12-18",
       "start": "16:10",
       "end": "17:30",
       "track": "D",
-      "room": "Room TBD",
+      "room": "D-107",
       "kind": "feeder",
       "papers": [
         {
           "id": "paper-7d-1",
           "title": "Counterfactual Demand Prediction with Price Promotions in Complex Retail Networks",
           "authors": [
-            "Mengkun Liang",
-            "Junjie Wu"
+            "Liang Mengkun",
+            "Wu Junjie"
           ],
           "presenters": [
-            "Mengkun Liang"
+            "Liang Mengkun"
           ],
           "discussant": null,
           "nominated": false,
@@ -2128,38 +2102,20 @@
     {
       "id": "registration-0",
       "date": "2026-12-16",
-      "start": "18:00",
+      "start": "17:30",
       "end": "20:30",
       "title": "Registration / Check-in",
       "kind": "registration",
-      "room": "Room TBD"
+      "room": "Hovione Atrium"
     },
     {
       "id": "reception",
       "date": "2026-12-16",
-      "start": "18:30",
+      "start": "17:30",
       "end": "20:30",
       "title": "Welcome Reception",
       "kind": "social",
-      "room": "Room TBD"
-    },
-    {
-      "id": "registration-17",
-      "date": "2026-12-17",
-      "start": "07:30",
-      "end": "17:00",
-      "title": "Registration",
-      "kind": "registration",
-      "room": "Room TBD"
-    },
-    {
-      "id": "breakfast-17",
-      "date": "2026-12-17",
-      "start": "07:30",
-      "end": "08:30",
-      "title": "Breakfast",
-      "kind": "break",
-      "room": "Room TBD"
+      "room": "Hovione Atrium"
     },
     {
       "id": "bus-17",
@@ -2172,32 +2128,22 @@
       "note": "Arrive by 08:10."
     },
     {
-      "id": "registration-18",
-      "date": "2026-12-18",
+      "id": "registration-17",
+      "date": "2026-12-17",
       "start": "07:30",
-      "end": "12:00",
+      "end": "17:00",
       "title": "Registration",
       "kind": "registration",
-      "room": "Room TBD"
+      "room": "Hovione Atrium"
     },
     {
-      "id": "breakfast-18",
-      "date": "2026-12-18",
+      "id": "breakfast-17",
+      "date": "2026-12-17",
       "start": "07:30",
       "end": "08:30",
       "title": "Breakfast",
       "kind": "break",
-      "room": "Room TBD"
-    },
-    {
-      "id": "bus-18",
-      "date": "2026-12-18",
-      "start": "08:10",
-      "end": null,
-      "title": "Buses arrive at Nova SBE",
-      "kind": "transport",
-      "room": null,
-      "note": "Arrive by 08:10."
+      "room": "GA Foyer"
     },
     {
       "id": "coffee-1",
@@ -2206,7 +2152,7 @@
       "end": "10:10",
       "title": "Coffee Break",
       "kind": "break",
-      "room": "Room TBD"
+      "room": "GA Foyer"
     },
     {
       "id": "lunch-demos",
@@ -2215,9 +2161,10 @@
       "end": "13:20",
       "title": "Lunch & Demo Presentations",
       "kind": "demo",
-      "room": "Room TBD",
+      "room": "GA Foyer",
       "chair": "Rui Chen, Denghui Zhang",
-      "note": "Demo and Prototype Ignite Talks · 3 minutes each",
+      "presentationMinutes": 10,
+      "note": "Demo and Prototype Ignite Talks · 10 minutes each",
       "papers": [
         {
           "id": "demo-1",
@@ -2286,10 +2233,10 @@
       "end": "14:30",
       "title": "Keynote Speech",
       "kind": "keynote",
-      "room": null,
+      "room": "D139",
+      "subtitle": "The Future of Design Science Research in the Age of AI: A Personal Perspective",
       "speaker": "Alexander Tuzhilin",
-      "note": "Leonard N. Stern Professor, Stern School of Business, NYU",
-      "subtitle": "The Future of Design Science Research in the Age of AI: A Personal Perspective"
+      "note": "Leonard N. Stern Professor, Stern School of Business, NYU"
     },
     {
       "id": "coffee-2",
@@ -2298,7 +2245,7 @@
       "end": "14:50",
       "title": "Coffee Break",
       "kind": "break",
-      "room": "Room TBD"
+      "room": "GA Foyer"
     },
     {
       "id": "coffee-3",
@@ -2307,7 +2254,7 @@
       "end": "16:10",
       "title": "Coffee Break",
       "kind": "break",
-      "room": "Room TBD"
+      "room": "GA Foyer"
     },
     {
       "id": "doctoral",
@@ -2316,7 +2263,7 @@
       "end": "17:10",
       "title": "Doctoral Student Corner",
       "kind": "event",
-      "room": "Room TBD"
+      "room": "D-105"
     },
     {
       "id": "board",
@@ -2325,7 +2272,7 @@
       "end": "18:25",
       "title": "WITS Board Meeting",
       "kind": "event",
-      "room": "Room TBD"
+      "room": "D-104"
     },
     {
       "id": "social",
@@ -2334,8 +2281,37 @@
       "end": "21:30",
       "title": "Social Event",
       "kind": "social",
+      "room": "Marina de Cascais",
+      "location": "Marina de Cascais",
+      "note": "Buses depart from the Hovione Atrium at 6:35 p.m."
+    },
+    {
+      "id": "bus-18",
+      "date": "2026-12-18",
+      "start": "08:10",
+      "end": null,
+      "title": "Buses arrive at Nova SBE",
+      "kind": "transport",
       "room": null,
-      "note": "Details TBD. Buses leave for the social event at 18:35."
+      "note": "Arrive by 08:10."
+    },
+    {
+      "id": "registration-18",
+      "date": "2026-12-18",
+      "start": "07:30",
+      "end": "17:00",
+      "title": "Registration",
+      "kind": "registration",
+      "room": "Hovione Atrium"
+    },
+    {
+      "id": "breakfast-18",
+      "date": "2026-12-18",
+      "start": "07:30",
+      "end": "08:30",
+      "title": "Breakfast",
+      "kind": "break",
+      "room": "GA Foyer"
     },
     {
       "id": "coffee-4",
@@ -2344,7 +2320,7 @@
       "end": "10:20",
       "title": "Coffee Break",
       "kind": "break",
-      "room": "Room TBD"
+      "room": "GA Foyer"
     },
     {
       "id": "lunch-awards",
@@ -2353,16 +2329,16 @@
       "end": "13:20",
       "title": "Lunch & Awards Ceremony",
       "kind": "event",
-      "room": "Room TBD"
+      "room": "GA Foyer"
     },
     {
       "id": "panel",
       "date": "2026-12-18",
-      "start": "13:20",
-      "end": "14:20",
+      "start": "13:30",
+      "end": "14:30",
       "title": "Industry Panel",
       "kind": "event",
-      "room": "Room TBD",
+      "room": "D139",
       "subtitle": "From Pilot to Scale: Embedding AI on the Frontlines of Digital Transformation",
       "participants": [
         {
@@ -2386,11 +2362,11 @@
     {
       "id": "coffee-5",
       "date": "2026-12-18",
-      "start": "15:50",
+      "start": "16:00",
       "end": "16:10",
       "title": "Coffee Break",
       "kind": "break",
-      "room": "Room TBD"
+      "room": "GA Foyer"
     },
     {
       "id": "business",
@@ -2399,7 +2375,13 @@
       "end": "18:00",
       "title": "General Business Meeting",
       "kind": "event",
-      "room": "Room TBD"
+      "room": "D-104"
     }
+  ],
+  "retiredPaperIds": [
+    "paper-2b-4",
+    "paper-3d-3",
+    "paper-6a-1",
+    "paper-7a-2"
   ]
 }

@@ -2,7 +2,7 @@
 
 Mobile-friendly, searchable conference program for December 16–18, 2026 at Nova SBE, Lisbon.
 
-The site includes 28 sessions, 115 papers and dissertation proposals, 4 demos, and 21 other activity entries. Visitors can search authors and discussants, filter sessions, save personal selections in their browser, and export them to a calendar.
+The site includes 28 sessions, 113 papers and dissertation proposals, 4 demos, and 21 other activity entries. Visitors can search authors and discussants, filter sessions, save personal selections in their browser, and export them to a calendar.
 
 ## Hosting
 
@@ -13,14 +13,16 @@ This is a static website: no package installation or build step is required. For
 - `index.html`: page structure and conference links
 - `styles.css`: responsive layout and styling
 - `app.js`: search, filtering, bookmarks, presenter instructions, and calendar export
-- `WITS-2026-Tentative-Program.pdf`: downloadable conference program
+- `WITS-2026-Tentative-Program.pdf`: downloadable program v2.2 (the URL is kept stable for existing links)
 - `program.json`: the single source for conference data, loaded directly by the website
 
 Edit `program.json` to update activity titles, paper details, times, or rooms. Commit the change to `main`, wait for the GitHub Pages deployment to finish, and refresh the website. The page fetches this file on each load with browser caching disabled; there is no second data file to maintain.
 
 For keynote and panel events, `subtitle` holds the talk title or panel theme. The `participants` array lists each participant’s `name` and `title` (position and organization); these details appear on the event card, in search results, and in calendar exports.
 
-The extractor in `scripts/extract_program.py` can regenerate `program.json` from the original document layout with `python scripts/extract_program.py /path/to/program.docx` (requires lxml). Review generated data before publishing; regeneration replaces manual edits.
+The extractor in `scripts/extract_program.py` updates `program.json` from the timetable with `python scripts/extract_program.py /path/to/program.docx` (requires lxml). It reads session dates, times, rooms, papers and presenter markings from the document; `--base` and `--output` can be used for a separate review copy. It keeps existing paper IDs and the separately supplied keynote/panel details. `retiredPaperIds` prevents old bookmarks from being reassigned to different papers. Review the generated data before publishing: source-backed details, including discussants, are replaced by the new document.
+
+The current timetable and downloadable PDF come from `WITS_2026_Program_Discussants_v2.2` supplied on 8 December 2026. Replace the PDF bytes at the existing path and update the download cache version in `index.html` and `app.js` when publishing another PDF.
 
 For a local preview, run `python3 -m http.server 8000` in this folder and open `http://localhost:8000/`. The program is loaded over HTTP.
 
