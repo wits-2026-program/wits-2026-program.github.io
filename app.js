@@ -86,6 +86,12 @@
   const kind = s => t(s.kind in dict.en ? s.kind : 'events');
   const authorMarkup = p => p.authors.map(a=>p.presenters.includes(a)?`<strong>${highlighted(a)}</strong>`:highlighted(a)).join(', ');
   const saveButton = (id,label) => `<button class="save-button" data-action="save" data-id="${esc(id)}" aria-pressed="${saved.has(id)}" aria-label="${esc(t(saved.has(id)?'remove':'save')+': '+label)}" title="${esc(t(saved.has(id)?'remove':'save'))}">${icon('bookmark')}</button>`;
+  function locationBadge(s) {
+    const place=s.room||s.location||(s.code?t('room'):null);
+    if(!place)return '';
+    const label=/^D-?\d+$/i.test(place)?`Room ${place}`:place;
+    return `<span class="location-badge" aria-label="${esc('Location: '+place)}">${icon('pin')}<span class="location-text">${highlighted(label)}</span></span>`;
+  }
   const nomineeBadge = () => `<span class="nominee-badge">${icon('award')}${t('nomination')}</span>`;
   function filteredItems() {
     return allItems.flatMap(s => {
@@ -110,7 +116,7 @@
   const isExpanded = s => state.expandAll || state.expanded.has(s.id) || !!state.query.trim() || state.nominees || state.view==='saved';
   function sessionHtml(s) {
     const expanded=isExpanded(s), n=s.visiblePapers.length;
-    return `<article class="session-card track-${s.track.toLowerCase()} ${saved.has(s.id)?'is-saved':''}" id="${s.id}"><div class="session-top"><span class="track-badge">${t('track')} ${s.track}</span><span class="session-code">${t('session')} ${s.code}</span>${saveButton(s.id,s.title)}</div><div class="session-main"><h3>${highlighted(s.title)}</h3><div class="session-meta"><span>${icon('pin')}${highlighted(s.room || t('room'))}</span><span>${esc(kind(s))}</span></div><p class="session-chair">${t('chair')} <strong>${highlighted(s.chair)}</strong></p></div><div class="session-footer"><button class="expand-button" data-action="expand" data-id="${s.id}" aria-controls="papers-${s.id}" aria-expanded="${expanded}">${icon('paper')}<span>${t('viewPapers')} ${n} ${t(s.kind==='dissertation'?(n===1?'dissertationItem':'dissertationItems'):(n===1?'paper':'papers'))}</span>${s.visiblePapers.some(p=>p.nominated)?`<span class="tiny-award" title="${t('nomination')}">${icon('award')}</span>`:''}<span>${icon('chevron')}</span></button><div class="paper-list" id="papers-${s.id}" ${expanded?'':'hidden'}>${s.visiblePapers.map(paperHtml).join('')}</div></div></article>`;
+    return `<article class="session-card track-${s.track.toLowerCase()} ${saved.has(s.id)?'is-saved':''}" id="${s.id}"><div class="session-top"><span class="track-badge">${t('track')} ${s.track}</span><span class="session-code">${t('session')} ${s.code}</span>${saveButton(s.id,s.title)}</div><div class="session-main"><h3>${highlighted(s.title)}</h3><div class="session-meta">${locationBadge(s)}<span>${esc(kind(s))}</span></div><p class="session-chair">${t('chair')} <strong>${highlighted(s.chair)}</strong></p></div><div class="session-footer"><button class="expand-button" data-action="expand" data-id="${s.id}" aria-controls="papers-${s.id}" aria-expanded="${expanded}">${icon('paper')}<span>${t('viewPapers')} ${n} ${t(s.kind==='dissertation'?(n===1?'dissertationItem':'dissertationItems'):(n===1?'paper':'papers'))}</span>${s.visiblePapers.some(p=>p.nominated)?`<span class="tiny-award" title="${t('nomination')}">${icon('award')}</span>`:''}<span>${icon('chevron')}</span></button><div class="paper-list" id="papers-${s.id}" ${expanded?'':'hidden'}>${s.visiblePapers.map(paperHtml).join('')}</div></div></article>`;
   }
   function eventHtml(s) {
     const eventIcon=s.kind==='transport'?'bus':s.kind==='break'?'cup':s.kind==='keynote'?'mic':s.kind==='demo'?'paper':s.kind==='social'||s.id==='panel'?'people':s.id==='lunch-awards'?'award':'calendar';
@@ -119,12 +125,11 @@
     const speakerInfo=[s.speaker?`<strong>${highlighted(s.speaker)}</strong>`:'',s.note?highlighted(s.note):'',s.chair?`${t('chair')}: ${highlighted(s.chair)}`:''].filter(Boolean).join('<br>');
     const participants=s.participants?.length?`<ul class="event-participants" aria-label="Participants">${s.participants.map(p=>`<li><strong>${highlighted(p.name)}</strong><span>${highlighted(p.title)}</span></li>`).join('')}</ul>`:'';
     const expanded=isExpanded(s);
-    const heading=`<h3>${highlighted(s.title)}</h3>`;
+    const heading=`<div class="event-title"><h3>${highlighted(s.title)}</h3>${locationBadge(s)}</div>`;
     const eventIconHtml=`<span class="event-icon">${icon(eventIcon)}</span>`;
-    const room=s.room?`<span class="room-label">${highlighted(s.room || t('room'))}</span>`:'';
     const save=saveButton(s.id,s.title);
-    const details=`<div class="event-details">${detailed?'':heading}${s.subtitle?`<p class="event-topic">${highlighted(s.subtitle)}</p>`:''}${speakerInfo?`<p>${speakerInfo}</p>`:''}${participants}${s.room?`<p class="mobile-room">${highlighted(s.room || t('room'))}</p>`:''}${s.papers?`<button class="event-expand" data-action="expand" data-id="${s.id}" aria-controls="papers-${s.id}" aria-expanded="${expanded}">${t('viewPapers')} ${s.visiblePapers.length} ${t('presentations')}${icon('chevron')}</button>`:''}</div>`;
-    const content=detailed?`<div class="event-heading">${eventIconHtml}${heading}${room}${save}</div>${details}`:`${eventIconHtml}${details}${room}${save}`;
+    const details=`<div class="event-details">${detailed?'':heading}${s.subtitle?`<p class="event-topic">${highlighted(s.subtitle)}</p>`:''}${speakerInfo?`<p>${speakerInfo}</p>`:''}${participants}${s.papers?`<button class="event-expand" data-action="expand" data-id="${s.id}" aria-controls="papers-${s.id}" aria-expanded="${expanded}">${t('viewPapers')} ${s.visiblePapers.length} ${t('presentations')}${icon('chevron')}</button>`:''}</div>`;
+    const content=detailed?`<div class="event-heading">${eventIconHtml}${heading}${save}</div>${details}`:`${eventIconHtml}${details}${save}`;
     return `<div class="event-wrapper" id="${s.id}"><article class="event-card ${detailed?'detailed-event':''} ${special?'feature-event':''} ${s.kind==='break'?'break-event':''} ${s.kind==='transport'?'transport-event':''}">${content}</article>${s.papers?`<div class="paper-list" id="papers-${s.id}" ${expanded?'':'hidden'}>${s.visiblePapers.map(paperHtml).join('')}</div>`:''}</div>`;
   }
   function renderFilters() {
@@ -171,7 +176,7 @@
         let items=visibleItems.filter(s=>s.date===date);if(!items.length)return '';
         const arrivals=(!state.query.trim()&&state.view==='program'&&state.type==='all'&&!state.nominees&&date!=='2026-12-16')?items.filter(s=>['registration','transport'].includes(s.kind)||s.id.startsWith('breakfast-')):[];
         if(arrivals.length)items=items.filter(s=>!arrivals.includes(s));
-        const arrivalHtml=arrivals.length?`<details class="arrival-details"><summary><span>${icon('cup')}</span><span>${'Arrival, Breakfast & Registration'}<small>${`Breakfast from ${time('07:30')} · Buses arrive by ${time('08:10')}`}</small></span><span>${icon('chevron')}</span></summary><div class="arrival-list">${arrivals.map(s=>`<div class="arrival-item"><div><strong>${esc(s.title)}</strong><span>${timeRange(s)}${s.room?' · '+esc(s.room):''}</span></div>${saveButton(s.id,s.title)}</div>`).join('')}</div></details>`:'';
+        const arrivalHtml=arrivals.length?`<details class="arrival-details"><summary><span>${icon('cup')}</span><span>${'Arrival, Breakfast & Registration'}<small>${`Breakfast from ${time('07:30')} · Buses arrive by ${time('08:10')}`}</small></span><span>${icon('chevron')}</span></summary><div class="arrival-list">${arrivals.map(s=>`<div class="arrival-item"><div><strong>${esc(s.title)}</strong><div class="arrival-meta"><span class="arrival-time">${timeRange(s)}</span>${locationBadge(s)}</div></div>${saveButton(s.id,s.title)}</div>`).join('')}</div></details>`:'';
         const slots=[...new Set(items.map(s=>s.start+'|'+(s.end||'')))].sort();
         return `<section class="agenda-day" aria-label="${esc(dayTitle(date))}">${state.day==='all'?`<h3 class="date-heading">${dayTitle(date)}<span>${t('day'+data.dates.indexOf(date))}</span></h3>`:''}${arrivalHtml}${slots.map(slot=>{
           const group=items.filter(s=>s.start+'|'+(s.end||'')===slot),sessions=group.filter(s=>s.code),events=group.filter(s=>!s.code);
