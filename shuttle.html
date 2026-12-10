@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#143b66">
+  <meta name="description" content="WISE &amp; WITS 2026 shuttle bus timetable. Find hotel pick-ups, dinner transfers and return buses for 17–18 December in Lisbon. Download the official PDF.">
+  <meta property="og:title" content="WISE &amp; WITS 2026 · Shuttle Bus Timetable">
+  <meta property="og:description" content="Hotel pick-ups, dinner transfers and return buses · 17–18 December 2026 · Lisbon">
+  <meta property="og:image" content="https://wits-2026-program.github.io/lisbon.jpg">
+  <title>WISE &amp; WITS 2026 · Shuttle Bus Timetable</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css?v=20261210-shuttle">
+  <link rel="stylesheet" href="shuttle.css?v=20261210">
+  <script src="shuttle.js?v=20261210" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#morning-buses">Skip to timetable</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="./" aria-label="WITS 2026 program"><img src="wits-logo.png" class="official-logo" alt="WITS — Workshop on Information Technologies and Systems" width="459" height="71"><span class="brand-year">2026</span></a>
+      <nav class="main-nav" aria-label="Main navigation"><a class="nav-item" href="./">Program</a><a class="nav-item active" href="shuttle.html" aria-current="page">Shuttle buses</a></nav>
+      <div class="header-actions"><a class="official-link" href="https://witsconf.org/" target="_blank" rel="noopener noreferrer">WITS website</a></div>
+    </div>
+  </header>
+  <main class="page-shell">
+    <section class="shuttle-hero" aria-labelledby="page-title">
+      <p class="eyebrow">WISE &amp; WITS 2026 <span class="eyebrow-rule"></span> GETTING AROUND</p>
+      <h1 id="page-title">Shuttle Bus Timetable</h1>
+      <p class="hero-description">Hotel pick-ups, conference dinner transfers and the ride back. All buses are shared by WISE and WITS participants — you can use any of the routes below.</p>
+      <div class="shuttle-hero-meta"><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 11h18"/></svg>17–18 December 2026</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Lisbon time · WET, UTC+0</span><a class="primary-button" href="WISE-WITS-2026-Shuttle-Bus-Timetable.pdf?v=20261209" download="WISE &amp; WITS 2026 – Shuttle Bus Timetable.pdf" type="application/pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Download PDF</a></div>
+    </section>
+
+    <p class="shuttle-notice"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7h.01"/></svg><span><strong>Friday 18 December:</strong> there are no shuttle buses after the sessions.</span></p>
+
+    <nav class="shuttle-overview" aria-label="Timetable sections">
+      <a href="#morning-buses"><small>Thu 17 &amp; Fri 18 Dec</small><strong>07:10–07:55</strong><span>Morning hotel pick-ups</span></a>
+      <a href="#dinner-transfer"><small>Thursday 17 Dec</small><strong>18:35</strong><span>Nova SBE → dinner</span></a>
+      <a href="#return-buses"><small>Thursday 17 Dec</small><strong>21:30 &amp; 23:00</strong><span>Marina → hotels</span></a>
+    </nav>
+
+    <div class="shuttle-search-tools" id="shuttle-search-tools" hidden>
+      <div class="shuttle-search-field" role="search" aria-label="Search bus routes">
+        <label for="shuttle-search">Find your hotel, area or bus</label>
+        <div class="shuttle-search-input"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input type="search" id="shuttle-search" placeholder="Try Riviera, Belém or 3B…" autocomplete="off" aria-describedby="shuttle-route-status"><button type="button" id="shuttle-search-clear" aria-label="Clear route search" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div>
+      </div>
+      <p class="shuttle-route-status" id="shuttle-route-status" role="status" aria-live="polite" aria-atomic="true"></p>
+    </div>
+
+    <section class="shuttle-section" id="morning-buses" aria-labelledby="morning-title">
+      <div class="shuttle-section-heading"><h2 id="morning-title">Morning Buses to Nova SBE</h2><p>Thursday 17 &amp; Friday 18 December</p></div>
+      <p class="shuttle-section-intro">The same timetable runs on both mornings. Times show <strong>departure from each stop</strong>; please arrive <strong>10 minutes early</strong>. It will still be dark at most pick-ups (sunrise is around 07:50). Each bus has 50 seats, first come, first served.</p>
+      <div class="shuttle-routes">
+          <article class="shuttle-route" data-shuttle-route="morning" data-search="Cais do Sodré, Santos, Chiado, Baixa, Príncipe Real">
+            <div class="shuttle-route-header"><h3>Bus 1A</h3><span class="shuttle-seats">50 seats</span></div>
+            <p class="shuttle-areas"><strong>Areas served:</strong> Cais do Sodré, Santos, Chiado, Baixa, Príncipe Real</p>
+            <ol class="shuttle-stops" aria-label="Pick-up stops and departure times">
+              <li><span>Cais do Sodré (Corpo Santo Hotel)</span><time datetime="07:10">07:10</time></li>
+              <li><span>Praça dos Restauradores (Metro exit)</span><time datetime="07:30">07:30</time></li>
+            </ol>
+            <p class="shuttle-arrival"><span>Arrival at Nova SBE</span><strong>by 08:10</strong></p>
+            
+          </article>
+          <article class="shuttle-route" data-shuttle-route="morning" data-search="Marquês de Pombal, Avenida da Liberdade, Picoas, Saldanha">
+            <div class="shuttle-route-header"><h3>Bus 1B</h3><span class="shuttle-seats">50 seats</span></div>
+            <p class="shuttle-areas"><strong>Areas served:</strong> Marquês de Pombal, Avenida da Liberdade, Picoas, Saldanha</p>
+            <ol class="shuttle-stops" aria-label="Pick-up stops and departure times">
+              <li><span>Marquês de Pombal (HF Fénix Lisboa)</span><time datetime="07:40">07:40</time></li>
+            </ol>
+            <p class="shuttle-arrival"><span>Arrival at Nova SBE</span><strong>by 08:10</strong></p>
+            
+          </article>
+          <article class="shuttle-route" data-shuttle-route="morning" data-search="Alcântara, Santo Amaro, Lapa (incl. Pestana Palace)">
+            <div class="shuttle-route-header"><h3>Bus 2A</h3><span class="shuttle-seats">50 seats</span></div>
+            <p class="shuttle-areas"><strong>Areas served:</strong> Alcântara, Santo Amaro, Lapa (incl. Pestana Palace)</p>
+            <ol class="shuttle-stops" aria-label="Pick-up stops and departure times">
+              <li><span>Hotel Vila Galé Ópera (Alcântara)</span><time datetime="07:40">07:40</time></li>
+            </ol>
+            <p class="shuttle-arrival"><span>Arrival at Nova SBE</span><strong>by 08:08</strong></p>
+            
+          </article>
+          <article class="shuttle-route" data-shuttle-route="morning" data-search="Belém, Restelo, Junqueira">
+            <div class="shuttle-route-header"><h3>Bus 2B</h3><span class="shuttle-seats">50 seats</span></div>
+            <p class="shuttle-areas"><strong>Areas served:</strong> Belém, Restelo, Junqueira</p>
+            <ol class="shuttle-stops" aria-label="Pick-up stops and departure times">
+              <li><span>Altis Belém Hotel &amp; Spa</span><time datetime="07:40">07:40</time></li>
+            </ol>
+            <p class="shuttle-arrival"><span>Arrival at Nova SBE</span><strong>by 08:06</strong></p>
+            
+          </article>
+          <article class="shuttle-route" data-shuttle-route="morning" data-search="Porto Salvo, Oeiras inland">
+            <div class="shuttle-route-header"><h3>Bus 3A</h3><span class="shuttle-seats">50 seats</span></div>
+            <p class="shuttle-areas"><strong>Areas served:</strong> Porto Salvo, Oeiras inland</p>
+            <ol class="shuttle-stops" aria-label="Pick-up stops and departure times">
+              <li><span>Lagoas Park Hotel (Porto Salvo)</span><time datetime="07:35">07:35</time></li>
+              <li><span>Hotel Real Oeiras (Paço de Arcos)</span><time datetime="07:45">07:45</time></li>
+            </ol>
+            <p class="shuttle-arrival"><span>Arrival at Nova SBE</span><strong>by 08:06</strong></p>
+            
+          </article>
+          <article class="shuttle-route" data-shuttle-route="morning" data-search="Paço de Arcos, Oeiras seafront (incl. Vila Galé Collection Palácio dos Arcos)">
+            <div class="shuttle-route-header"><h3>Bus 3B</h3><span class="shuttle-seats">50 seats</span></div>
+            <p class="shuttle-areas"><strong>Areas served:</strong> Paço de Arcos, Oeiras seafront (incl. Vila Galé Collection Palácio dos Arcos)</p>
+            <ol class="shuttle-stops" aria-label="Pick-up stops and departure times">
+              <li><span>In front of Pingo Doce Paço de Arcos, Av. Sr. Jesus dos Navegantes 3, 2779-214 Paço de Arcos</span><time datetime="07:55">07:55</time></li>
+            </ol>
+            <p class="shuttle-arrival"><span>Arrival at Nova SBE</span><strong>by 08:07</strong></p>
+            <p class="shuttle-pickup-note"><strong>Vila Galé Collection Palácio dos Arcos guests:</strong> buses cannot reach the hotel. Board in front of the Pingo Doce supermarket at the address above, a short walk from the hotel.</p>
+          </article>
+          <article class="shuttle-route" data-shuttle-route="morning" data-search="Cascais, Estoril">
+            <div class="shuttle-route-header"><h3>Bus 4A</h3><span class="shuttle-seats">50 seats</span></div>
+            <p class="shuttle-areas"><strong>Areas served:</strong> Cascais, Estoril</p>
+            <ol class="shuttle-stops" aria-label="Pick-up stops and departure times">
+              <li><span>Pestana Cidadela Cascais</span><time datetime="07:30">07:30</time></li>
+              <li><span>Hotel Palácio Estoril</span><time datetime="07:45">07:45</time></li>
+            </ol>
+            <p class="shuttle-arrival"><span>Arrival at Nova SBE</span><strong>by 08:08</strong></p>
+            
+          </article>
+          <article class="shuttle-route" data-shuttle-route="morning" data-search="Carcavelos">
+            <div class="shuttle-route-header"><h3>Bus 4B – 1st trip</h3><span class="shuttle-seats">50 seats</span></div>
+            <p class="shuttle-areas"><strong>Areas served:</strong> Carcavelos</p>
+            <ol class="shuttle-stops" aria-label="Pick-up stops and departure times">
+              <li><span>Hotel Riviera (Carcavelos)</span><time datetime="07:20">07:20</time></li>
+              <li><span>Carcavelos Beach Hotel</span><time datetime="07:25">07:25</time></li>
+            </ol>
+            <p class="shuttle-arrival"><span>Arrival at Nova SBE</span><strong>by 07:35</strong></p>
+            
+          </article>
+          <article class="shuttle-route" data-shuttle-route="morning" data-search="Carcavelos">
+            <div class="shuttle-route-header"><h3>Bus 4B – 2nd trip</h3><span class="shuttle-seats">50 seats</span></div>
+            <p class="shuttle-areas"><strong>Areas served:</strong> Carcavelos</p>
+            <ol class="shuttle-stops" aria-label="Pick-up stops and departure times">
+              <li><span>Hotel Riviera (Carcavelos)</span><time datetime="07:50">07:50</time></li>
+              <li><span>Carcavelos Beach Hotel</span><time datetime="07:55">07:55</time></li>
+            </ol>
+            <p class="shuttle-arrival"><span>Arrival at Nova SBE</span><strong>by 08:06</strong></p>
+            
+          </article>
+      </div>
+      <p class="shuttle-empty" data-empty-for="morning" hidden>No morning routes match. Try another hotel, area or bus number, or clear your search.</p>
+    </section>
+
+    <section class="shuttle-section" id="dinner-transfer" aria-labelledby="dinner-title">
+      <div class="shuttle-section-heading"><h2 id="dinner-title">To the Conference Dinner</h2><p>Thursday 17 December</p></div>
+      <div class="shuttle-dinner">
+        <div><p class="shuttle-dinner-route">Nova SBE → <a class="shuttle-map-link" href="https://www.marinacascais.com/en/mapa-da-marina" target="_blank" rel="noopener noreferrer" aria-label="Marina de Cascais map (opens in a new tab)">Marina de Cascais</a></p><p>All 8 buses leave together, arriving around <strong>19:00–19:15</strong>.<br>50 seats per bus · 400 seats in total · First come, first served.</p></div>
+        <div class="shuttle-departure-time"><span>Departs Nova SBE</span><strong>18:35</strong></div>
+      </div>
+    </section>
+
+    <section class="shuttle-section" id="return-buses" aria-labelledby="return-title">
+      <div class="shuttle-section-heading"><h2 id="return-title">Back to the Hotels</h2><p>Thursday 17 December</p></div>
+      <p class="shuttle-section-intro">Each line has two buses from <strong>Marina de Cascais</strong>: Departure A at <strong>21:30</strong> and Departure B at <strong>23:00</strong>. Each bus calls at every stop on its line, in the order shown. Each bus has 50 seats, first come, first served. Arrival times are estimates and depend on traffic.</p>
+      <div class="shuttle-routes">
+          <article class="shuttle-route" data-shuttle-route="return" data-search="1A Cais do Sodré, Santos, Chiado, Baixa, Príncipe Real 1B Marquês de Pombal, Avenida da Liberdade, Picoas, Saldanha">
+            <div class="shuttle-route-header"><h3>Line 1</h3><span class="shuttle-seats">50 seats per bus</span></div>
+            <p class="shuttle-stop-label">From Marina de Cascais, stopping in this order:</p>
+            <ol class="shuttle-return-stops">
+              <li>Marquês de Pombal (HF Fénix Lisboa)</li>
+              <li>Praça dos Restauradores</li>
+              <li>Cais do Sodré (Corpo Santo Hotel)</li>
+            </ol>
+            <table class="shuttle-departures">
+              <caption class="sr-only">Line 1 return departures on Thursday 17 December</caption>
+              <thead><tr><th scope="col">Leaves the marina</th><th scope="col">Estimated arrival<br>at last stop</th></tr></thead>
+              <tbody>
+                <tr><td><strong>21:30</strong><small>Departure A</small></td><td>22:05–22:25</td></tr>
+                <tr><td><strong>23:00</strong><small>Departure B</small></td><td>23:35–23:55</td></tr>
+              </tbody>
+            </table>
+          </article>
+          <article class="shuttle-route" data-shuttle-route="return" data-search="2A Alcântara, Santo Amaro, Lapa (incl. Pestana Palace) 2B Belém, Restelo, Junqueira">
+            <div class="shuttle-route-header"><h3>Line 2</h3><span class="shuttle-seats">50 seats per bus</span></div>
+            <p class="shuttle-stop-label">From Marina de Cascais, stopping in this order:</p>
+            <ol class="shuttle-return-stops">
+              <li>Altis Belém Hotel &amp; Spa</li>
+              <li>Hotel Vila Galé Ópera (Alcântara)</li>
+            </ol>
+            <table class="shuttle-departures">
+              <caption class="sr-only">Line 2 return departures on Thursday 17 December</caption>
+              <thead><tr><th scope="col">Leaves the marina</th><th scope="col">Estimated arrival<br>at last stop</th></tr></thead>
+              <tbody>
+                <tr><td><strong>21:30</strong><small>Departure A</small></td><td>22:05–22:30</td></tr>
+                <tr><td><strong>23:00</strong><small>Departure B</small></td><td>23:35–00:00</td></tr>
+              </tbody>
+            </table>
+          </article>
+          <article class="shuttle-route" data-shuttle-route="return" data-search="3A Porto Salvo, Oeiras inland 3B Paço de Arcos, Oeiras seafront (incl. Vila Galé Collection Palácio dos Arcos)">
+            <div class="shuttle-route-header"><h3>Line 3</h3><span class="shuttle-seats">50 seats per bus</span></div>
+            <p class="shuttle-stop-label">From Marina de Cascais, stopping in this order:</p>
+            <ol class="shuttle-return-stops">
+              <li>Paço de Arcos (in front of Pingo Doce, Av. Sr. Jesus dos Navegantes 3)</li>
+              <li>Hotel Real Oeiras</li>
+              <li>Lagoas Park Hotel</li>
+            </ol>
+            <table class="shuttle-departures">
+              <caption class="sr-only">Line 3 return departures on Thursday 17 December</caption>
+              <thead><tr><th scope="col">Leaves the marina</th><th scope="col">Estimated arrival<br>at last stop</th></tr></thead>
+              <tbody>
+                <tr><td><strong>21:30</strong><small>Departure A</small></td><td>22:05–22:20</td></tr>
+                <tr><td><strong>23:00</strong><small>Departure B</small></td><td>23:35–23:50</td></tr>
+              </tbody>
+            </table>
+          </article>
+          <article class="shuttle-route" data-shuttle-route="return" data-search="4A Cascais, Estoril 4B – 1st trip Carcavelos 4B – 2nd trip Carcavelos">
+            <div class="shuttle-route-header"><h3>Line 4</h3><span class="shuttle-seats">50 seats per bus</span></div>
+            <p class="shuttle-stop-label">From Marina de Cascais, stopping in this order:</p>
+            <ol class="shuttle-return-stops">
+              <li>Hotel Palácio Estoril</li>
+              <li>Hotel Riviera (Carcavelos)</li>
+              <li>Carcavelos Beach Hotel</li>
+            </ol>
+            <table class="shuttle-departures">
+              <caption class="sr-only">Line 4 return departures on Thursday 17 December</caption>
+              <thead><tr><th scope="col">Leaves the marina</th><th scope="col">Estimated arrival<br>at last stop</th></tr></thead>
+              <tbody>
+                <tr><td><strong>21:30</strong><small>Departure A</small></td><td>21:55–22:10</td></tr>
+                <tr><td><strong>23:00</strong><small>Departure B</small></td><td>23:25–23:40</td></tr>
+              </tbody>
+            </table>
+          </article>
+      </div>
+      <p class="shuttle-empty" data-empty-for="return" hidden>No return lines match. Try another hotel or area, or clear your search.</p>
+    </section>
+
+    <div class="shuttle-bottom"><p>Timetable updated 9 December 2026.<br>All times are local to Lisbon (WET, UTC+0).</p><a class="primary-button" href="WISE-WITS-2026-Shuttle-Bus-Timetable.pdf?v=20261209" download="WISE &amp; WITS 2026 – Shuttle Bus Timetable.pdf" type="application/pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Download PDF</a></div>
+    <footer class="site-footer"><span>WISE &amp; WITS 2026 <span>·</span> Nova SBE, Carcavelos</span><a href="./">Back to the conference program</a></footer>
+  </main>
+</body>
+</html>

@@ -15,10 +15,15 @@ This is a static website: no package installation or build step is required. For
 - `app.js`: search, filtering, bookmarks, presenter instructions, and calendar export
 - `WITS-2026-Tentative-Program.pdf`: downloadable program v2.2 (the URL is kept stable for existing links)
 - `program.json`: the single source for conference data, loaded directly by the website
+- `shuttle.html`: readable morning, dinner and return bus timetables, including all stops and departure times
+- `shuttle.css` and `shuttle.js`: mobile layout and hotel/area search for the shuttle page
+- `WISE-WITS-2026-Shuttle-Bus-Timetable.pdf`: original shuttle timetable PDF, updated 9 December 2026
 
 Edit `program.json` to update activity titles, paper details, times, or rooms. Commit the change to `main`, wait for the GitHub Pages deployment to finish, and refresh the website. The page fetches this file on each load with browser caching disabled; there is no second data file to maintain.
 
 An event can include `locationUrl` to make its location label a link to a venue or map.
+
+The homepage links to the shuttle timetable and its PDF. Shuttle information is separate from the conference program: update the visible routes in `shuttle.html` and replace the shuttle PDF when a revised timetable is supplied. Keep the hotel/area keywords in each route's `data-search` attribute in sync. The complete timetable is readable without JavaScript; JavaScript only adds route search.
 
 For keynote and panel events, `subtitle` holds the talk title or panel theme. The `participants` array lists each participant’s `name` and `title` (position and organization); these details appear on the event card, in search results, and in calendar exports.
 
