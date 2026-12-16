@@ -2,7 +2,7 @@
 
 Mobile-friendly, searchable conference program for December 16–18, 2026 at Nova SBE, Lisbon.
 
-The site includes 28 sessions, 113 papers and dissertation proposals, 4 demos, and 21 other activity entries. Visitors can search authors and discussants, filter sessions, save personal selections in their browser, and export them to a calendar.
+The site includes 28 sessions, 113 papers and dissertation proposals, 4 demos, and 22 other activity entries. Visitors can search authors and discussants, filter sessions, save personal selections in their browser, and export them to a calendar.
 
 ## Hosting
 
@@ -25,7 +25,7 @@ An event can include `locationUrl` to make its location label a link to a venue 
 
 The homepage links to the shuttle timetable and its PDF. Shuttle information is separate from the conference program: update the visible routes in `shuttle.html` and replace the shuttle PDF when a revised timetable is supplied. Keep the hotel/area keywords in each route's `data-search` attribute in sync. The complete timetable is readable without JavaScript; JavaScript only adds route search.
 
-For keynote and panel events, `subtitle` holds the talk title or panel theme. The `participants` array lists each participant’s `name` and `title` (position and organization); these details appear on the event card, in search results, and in calendar exports.
+For keynote and panel events, `subtitle` holds the talk title or panel theme. The `participants` array lists each participant’s `name` and `title` (position or affiliation). A panel can also include `chair` and `chairAffiliation`. These details appear on the event card, in search results, and in calendar exports. The WITS Panel is a separate bookmarkable event. When importing the timetable, it inherits the time and room of Doctoral Student Corner.
 
 The extractor in `scripts/extract_program.py` updates `program.json` from the timetable with `python scripts/extract_program.py /path/to/program.docx` (requires lxml). It reads session dates, times, rooms, papers and presenter markings from the document; `--base` and `--output` can be used for a separate review copy. It keeps existing paper IDs and the separately supplied keynote/panel details. `retiredPaperIds` prevents old bookmarks from being reassigned to different papers. Review the generated data before publishing: source-backed details, including discussants, are replaced by the new document.
 

@@ -2266,6 +2266,36 @@
       "room": "D139"
     },
     {
+      "id": "wits-panel",
+      "date": "2026-12-17",
+      "start": "16:10",
+      "end": "17:10",
+      "title": "WITS Panel",
+      "kind": "event",
+      "room": "D139",
+      "subtitle": "There Is No Knowledge Without Struggle: What Generative AI Means for the Next Generation of IS Scholars",
+      "chair": "Wolf Ketter",
+      "chairAffiliation": "Faculty of Management, Economics, and Social Sciences, University of Cologne",
+      "participants": [
+        {
+          "name": "Sudha Ram",
+          "title": "Eller College of Management, University of Arizona"
+        },
+        {
+          "name": "Veda Storey",
+          "title": "Robinson College of Business, Georgia State University"
+        },
+        {
+          "name": "Alok Gupta",
+          "title": "Carlson School of Management, University of Minnesota"
+        },
+        {
+          "name": "Ramayya Krishnan",
+          "title": "Heinz College, Carnegie Mellon University"
+        }
+      ]
+    },
+    {
       "id": "board",
       "date": "2026-12-17",
       "start": "17:25",

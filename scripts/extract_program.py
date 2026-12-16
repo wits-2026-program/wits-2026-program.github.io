@@ -185,6 +185,10 @@ def extract(path, previous):
             event("keynote", start, end, "Keynote Speech", "keynote", room, speaker=speaker, note=note)
         elif label.startswith("Doctoral Student Corner"):
             event("doctoral", start, end, "Doctoral Student Corner", room=room)
+            # The separately supplied WITS Panel shares this slot and room.
+            if "wits-panel" in old_events:
+                events.append(dict(old_events["wits-panel"], date=date, start=start, end=end,
+                                   room=events[-1]["room"]))
         elif label.startswith("WITS Board Meeting"):
             event("board", start, end, "WITS Board Meeting", room=room)
         elif label.startswith("Social Event"):

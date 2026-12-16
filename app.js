@@ -62,7 +62,7 @@
   const normalize = value => String(value).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
   const queryTokens = () => normalize(state.query).split(/\s+/).filter(Boolean);
   const match = value => queryTokens().every(token => normalize(value).includes(token));
-  const sessionText = s => [s.title,s.subtitle,s.code,s.chair,s.speaker,s.note,s.room,s.track && `Track ${s.track}`,s.date,...(s.participants||[]).flatMap(p=>[p.name,p.title])].filter(Boolean).join(' ');
+  const sessionText = s => [s.title,s.subtitle,s.code,s.chair,s.chairAffiliation,s.speaker,s.note,s.room,s.track && `Track ${s.track}`,s.date,...(s.participants||[]).flatMap(p=>[p.name,p.title])].filter(Boolean).join(' ');
   const paperText = p => [p.title,...p.authors,...p.presenters,p.discussant].filter(Boolean).join(' ');
   function highlighted(value) {
     const tokens = state.query.trim().split(/\s+/).filter(Boolean).sort((a,b)=>b.length-a.length);
@@ -124,12 +124,19 @@
     const expanded=isExpanded(s), n=s.visiblePapers.length;
     return `<article class="session-card track-${s.track.toLowerCase()} ${saved.has(s.id)?'is-saved':''}" id="${s.id}"><div class="session-top"><span class="track-badge">${t('track')} ${s.track}</span><span class="session-code">${t('session')} ${s.code}</span>${saveButton(s.id,s.title)}</div><div class="session-main"><h3>${highlighted(s.title)}</h3><div class="session-meta">${locationBadge(s)}<span>${esc(kind(s))}</span></div><p class="session-chair">${t('chair')} <strong>${highlighted(s.chair)}</strong></p></div><div class="session-footer"><button class="expand-button" data-action="expand" data-id="${s.id}" aria-controls="papers-${s.id}" aria-expanded="${expanded}">${icon('paper')}<span>${t('viewPapers')} ${n} ${t(s.kind==='dissertation'?(n===1?'dissertationItem':'dissertationItems'):(n===1?'paper':'papers'))}</span>${s.visiblePapers.some(p=>p.nominated)?`<span class="tiny-award" title="${t('nomination')}">${icon('award')}</span>`:''}<span>${icon('chevron')}</span></button><div class="paper-list" id="papers-${s.id}" ${expanded?'':'hidden'}>${s.visiblePapers.map(paperHtml).join('')}</div></div></article>`;
   }
+  function participantList(people, role) {
+    const heading=role?`<h4 class="panel-role">${esc(role)}</h4>`:'';
+    const rows=people.map(p=>`<li><strong>${highlighted(p.name)}</strong>${p.title?`<span>${highlighted(p.title)}</span>`:''}</li>`).join('');
+    return `${heading}<ul class="event-participants" aria-label="${esc(role||'Participants')}">${rows}</ul>`;
+  }
   function eventHtml(s) {
-    const eventIcon=s.kind==='transport'?'bus':s.kind==='break'?'cup':s.kind==='keynote'?'mic':s.kind==='demo'?'paper':s.kind==='social'||s.id==='panel'?'people':s.id==='lunch-awards'?'award':'calendar';
-    const special=s.kind==='keynote'||s.kind==='demo'||s.id==='panel';
-    const detailed=!!(s.subtitle||s.participants?.length);
-    const speakerInfo=[s.speaker?`<strong>${highlighted(s.speaker)}</strong>`:'',s.note?highlighted(s.note):'',s.chair?`${t('chair')}: ${highlighted(s.chair)}`:''].filter(Boolean).join('<br>');
-    const participants=s.participants?.length?`<ul class="event-participants" aria-label="Participants">${s.participants.map(p=>`<li><strong>${highlighted(p.name)}</strong><span>${highlighted(p.title)}</span></li>`).join('')}</ul>`:'';
+    const isPanel=!!s.participants?.length;
+    const eventIcon=s.kind==='transport'?'bus':s.kind==='break'?'cup':s.kind==='keynote'?'mic':s.kind==='demo'?'paper':s.kind==='social'||isPanel?'people':s.id==='lunch-awards'?'award':'calendar';
+    const special=s.kind==='keynote'||s.kind==='demo'||isPanel;
+    const detailed=!!s.subtitle||isPanel;
+    const speakerInfo=[s.speaker?`<strong>${highlighted(s.speaker)}</strong>`:'',s.note?highlighted(s.note):'',s.chair&&!isPanel?`${t('chair')}: ${highlighted(s.chair)}`:''].filter(Boolean).join('<br>');
+    const chair=isPanel&&s.chair?participantList([{name:s.chair,title:s.chairAffiliation}],t('chair')):'';
+    const participants=isPanel?chair+participantList(s.participants,s.chair?'Panelists':''):'';
     const expanded=isExpanded(s);
     const heading=`<div class="event-title"><h3>${highlighted(s.title)}</h3>${locationBadge(s)}</div>`;
     const eventIconHtml=`<span class="event-icon">${icon(eventIcon)}</span>`;
@@ -241,7 +248,10 @@
     const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//WITS 2026//Conference Program//EN','CALSCALE:GREGORIAN','METHOD:PUBLISH','X-WR-CALNAME:WITS 2026 — My schedule','X-WR-TIMEZONE:Europe/Lisbon'];
     for(const s of selected) {
       const selectedPapers=(s.papers||[]).filter(p=>saved.has(s.id)||saved.has(p.id));
-      const description=[s.subtitle||'',s.chair?`Chair: ${s.chair}`:'',s.speaker||'',s.note||'',...(s.participants||[]).map(p=>`${p.name} — ${p.title}`),...selectedPapers.map(p=>`${p.title}\nAuthors: ${p.authors.join(', ')}${p.discussant?'\nDiscussant: '+p.discussant:''}`),selectedPapers.length?'Times refer to the whole session; individual presentation times are not specified.':''].filter(Boolean).join('\n\n');
+      const chair=s.chair?`Chair: ${[s.chair,s.chairAffiliation].filter(Boolean).join(', ')}`:'';
+      const names=(s.participants||[]).map(p=>`${p.name} — ${p.title}`).join('\n\n');
+      const participants=s.chair&&names?`Panelists:\n${names}`:names;
+      const description=[s.subtitle||'',chair,s.speaker||'',s.note||'',participants,...selectedPapers.map(p=>`${p.title}\nAuthors: ${p.authors.join(', ')}${p.discussant?'\nDiscussant: '+p.discussant:''}`),selectedPapers.length?'Times refer to the whole session; individual presentation times are not specified.':''].filter(Boolean).join('\n\n');
       lines.push('BEGIN:VEVENT',`UID:${s.id}@wits2026.program`,`DTSTAMP:${now}`,`DTSTART:${stamp(s.date,s.start)}`);
       if(s.end)lines.push(`DTEND:${stamp(s.date,s.end)}`);
       lines.push(`SUMMARY:${escapeIcs('WITS 2026 · '+(s.code?s.code+': ':'')+s.title)}`,`LOCATION:${escapeIcs(s.location || [s.room,'Nova SBE, Carcavelos Campus'].filter(Boolean).join(', '))}`,`DESCRIPTION:${escapeIcs(description)}`,'END:VEVENT');
