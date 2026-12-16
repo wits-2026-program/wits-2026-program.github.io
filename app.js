@@ -135,7 +135,9 @@
     const special=s.kind==='keynote'||s.kind==='demo'||isPanel;
     const detailed=!!s.subtitle||isPanel;
     const speakerInfo=[s.speaker?`<strong>${highlighted(s.speaker)}</strong>`:'',s.note?highlighted(s.note):'',s.chair&&!isPanel?`${t('chair')}: ${highlighted(s.chair)}`:''].filter(Boolean).join('<br>');
-    const chair=isPanel&&s.chair?participantList([{name:s.chair,title:s.chairAffiliation}],t('chair')):'';
+    const chair=isPanel&&s.chair
+      ? `<h4 class="panel-role">${t('chair')}</h4><p class="panel-chair"><strong>${highlighted(s.chair)}</strong>${s.chairAffiliation?`, ${highlighted(s.chairAffiliation)}`:''}</p>`
+      : '';
     const participants=isPanel?chair+participantList(s.participants,s.chair?'Panelists':''):'';
     const expanded=isExpanded(s);
     const heading=`<div class="event-title"><h3>${highlighted(s.title)}</h3>${locationBadge(s)}</div>`;
