@@ -14,7 +14,7 @@
   } catch {
     $('#results-title').textContent = 'Program unavailable';
     $('#search-hint').textContent = 'Please try again in a moment, or download the program below.';
-    $('#agenda').innerHTML = '<div class="empty-state"><h3>The program could not be loaded.</h3><div class="dialog-actions"><button class="primary-button" id="retry-program">Try again</button><a class="secondary-button" href="WITS-2026-Tentative-Program.pdf?v=20261208" download="WITS 2026 Program v2.2.pdf">Download program (PDF)</a></div></div>';
+    $('#agenda').innerHTML = '<div class="empty-state"><h3>The program could not be loaded.</h3><div class="dialog-actions"><button class="primary-button" id="retry-program">Try again</button><a class="secondary-button" href="WITS-2026-Tentative-Program.pdf?v=20261216-v3" download="WITS 2026 Program v3.pdf">Download program (PDF)</a></div></div>';
     $$('.main-nav button, .header-actions button, .sidebar button, .filter-toggle, #search, #type-filter, #nominee-filter, .time-format, #expand-all').forEach(el => { el.disabled = true; });
     $('#retry-program').addEventListener('click', () => location.reload());
     return;
@@ -237,7 +237,7 @@
   }
   const closeDialogButton = () => `<button class="icon-button" data-action="dialog-close" aria-label="${t('close')}">${icon('close')}</button>`;
   function openGuide() {
-    $('#dialog-content').innerHTML=`<div class="dialog-head"><span class="dialog-kicker">WITS 2026 · ${t('presenterGuide')}</span>${closeDialogButton()}</div><div class="dialog-body"><h2 id="dialog-title">${t('guideTitle')}</h2><p class="guide-intro">${t('guideIntro')}</p>${['complete','dissertation','short','demo'].map(k=>`<div class="format-row"><strong>${t(k)}</strong><span>${t(k+'Timing')}</span></div>`).join('')}<ul class="guide-list">${[1,2,3,4].map(n=>`<li>${t('guideItem'+n)}</li>`).join('')}</ul><div class="dialog-actions"><a class="secondary-button" href="WITS-2026-Tentative-Program.pdf?v=20261208" download="WITS 2026 Program v2.2.pdf" type="application/pdf">${icon('download')}${t('downloadProgram')}</a><button class="primary-button" data-action="dialog-close">${t('gotIt')}</button></div></div>`;
+    $('#dialog-content').innerHTML=`<div class="dialog-head"><span class="dialog-kicker">WITS 2026 · ${t('presenterGuide')}</span>${closeDialogButton()}</div><div class="dialog-body"><h2 id="dialog-title">${t('guideTitle')}</h2><p class="guide-intro">${t('guideIntro')}</p>${['complete','dissertation','short','demo'].map(k=>`<div class="format-row"><strong>${t(k)}</strong><span>${t(k+'Timing')}</span></div>`).join('')}<ul class="guide-list">${[1,2,3,4].map(n=>`<li>${t('guideItem'+n)}</li>`).join('')}</ul><div class="dialog-actions"><a class="secondary-button" href="WITS-2026-Tentative-Program.pdf?v=20261216-v3" download="WITS 2026 Program v3.pdf" type="application/pdf">${icon('download')}${t('downloadProgram')}</a><button class="primary-button" data-action="dialog-close">${t('gotIt')}</button></div></div>`;
     if(!$('#detail-dialog').open)$('#detail-dialog').showModal();
   }
   function exportCalendar() {

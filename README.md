@@ -13,7 +13,7 @@ This is a static website: no package installation or build step is required. For
 - `index.html`: page structure and conference links
 - `styles.css`: responsive layout and styling
 - `app.js`: search, filtering, bookmarks, presenter instructions, and calendar export
-- `WITS-2026-Tentative-Program.pdf`: downloadable program v2.2 (the URL is kept stable for existing links)
+- `WITS-2026-Tentative-Program.pdf`: downloadable program v3 (the URL is kept stable for existing links)
 - `program.json`: the single source for conference data, loaded directly by the website
 - `shuttle.html`: readable morning, dinner and return bus timetables, including all stops and departure times
 - `shuttle.css` and `shuttle.js`: mobile layout and hotel/area search for the shuttle page
@@ -29,7 +29,7 @@ For keynote and panel events, `subtitle` holds the talk title or panel theme. Th
 
 The extractor in `scripts/extract_program.py` updates `program.json` from the timetable with `python scripts/extract_program.py /path/to/program.docx` (requires lxml). It reads session dates, times, rooms, papers and presenter markings from the document; `--base` and `--output` can be used for a separate review copy. It keeps existing paper IDs and the separately supplied keynote/panel details. `retiredPaperIds` prevents old bookmarks from being reassigned to different papers. Review the generated data before publishing: source-backed details, including discussants, are replaced by the new document.
 
-The current timetable and downloadable PDF come from `WITS_2026_Program_Discussants_v2.2` supplied on 8 December 2026. Replace the PDF bytes at the existing path and update the download cache version in `index.html` and `app.js` when publishing another PDF.
+The web timetable was imported from the v2.2 DOCX and updated with the 16 December changes and separate talk and panel details. The download is the original `WITS_2026_Program_Discussants_v3.pdf` supplied on 16 December 2026. Replace the PDF bytes at the existing path and update the download filename and cache version in `index.html` and `app.js` when publishing another PDF.
 
 For a local preview, run `python3 -m http.server 8000` in this folder and open `http://localhost:8000/`. The program is loaded over HTTP.
 
