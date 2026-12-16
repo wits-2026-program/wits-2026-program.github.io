@@ -80,8 +80,10 @@
   }
   const timeRange = s => s.end ? `${time(s.start)} – ${time(s.end)}` : time(s.start);
   function dayTitle(date, short=false) {
-    if(short) return new Intl.DateTimeFormat('en-GB',{weekday:'short',timeZone:'UTC'}).format(new Date(date+'T12:00:00Z'))+' '+Number(date.slice(-2));
-    return new Intl.DateTimeFormat('en-GB',{weekday:short?'short':'long',month:short?'short':'long',day:'numeric',timeZone:'UTC'}).format(new Date(date+'T12:00:00Z'));
+    const day = new Date(date+'T12:00:00Z');
+    if(short) return new Intl.DateTimeFormat('en-GB',{weekday:'short',timeZone:'UTC'}).format(day)+' '+Number(date.slice(-2));
+    if(date===data.dates[0]) return `${t('day0')} (${day.toLocaleDateString('en-US',{dateStyle:'long',timeZone:'UTC'})})`;
+    return new Intl.DateTimeFormat('en-GB',{weekday:'long',month:'long',day:'numeric',timeZone:'UTC'}).format(day);
   }
   const kind = s => t(s.kind in dict.en ? s.kind : 'events');
   const authorMarkup = p => p.authors.map(a=>p.presenters.includes(a)?`<strong>${highlighted(a)}</strong>`:highlighted(a)).join(', ');
@@ -182,7 +184,8 @@
         if(arrivals.length)items=items.filter(s=>!arrivals.includes(s));
         const arrivalHtml=arrivals.length?`<details class="arrival-details"><summary><span>${icon('cup')}</span><span>${'Arrival, Breakfast & Registration'}<small>${`Breakfast from ${time('07:30')} · Buses arrive by ${time('08:10')}`}</small></span><span>${icon('chevron')}</span></summary><div class="arrival-list">${arrivals.map(s=>`<div class="arrival-item"><div><strong>${esc(s.title)}</strong><div class="arrival-meta"><span class="arrival-time">${timeRange(s)}</span>${locationBadge(s)}</div></div>${saveButton(s.id,s.title)}</div>`).join('')}</div></details>`:'';
         const slots=[...new Set(items.map(s=>s.start+'|'+(s.end||'')))].sort();
-        return `<section class="agenda-day" aria-label="${esc(dayTitle(date))}">${state.day==='all'?`<h3 class="date-heading">${dayTitle(date)}<span>${t('day'+data.dates.indexOf(date))}</span></h3>`:''}${arrivalHtml}${slots.map(slot=>{
+        const dayBadge = date===data.dates[0] ? '' : `<span>${t('day'+data.dates.indexOf(date))}</span>`;
+        return `<section class="agenda-day" aria-label="${esc(dayTitle(date))}">${state.day==='all'?`<h3 class="date-heading">${dayTitle(date)}${dayBadge}</h3>`:''}${arrivalHtml}${slots.map(slot=>{
           const group=items.filter(s=>s.start+'|'+(s.end||'')===slot),sessions=group.filter(s=>s.code),events=group.filter(s=>!s.code);
           return `<section class="time-block"><h3 class="time-label">${icon('clock')}<span>${timeRange(group[0])}</span>${sessions.length>1?`<span class="parallel-label">${sessions.length} ${t('parallel')}</span>`:''}</h3>${events.length?`<div class="event-stack">${events.map(eventHtml).join('')}</div>`:''}${sessions.length?`<div class="session-grid">${sessions.map(sessionHtml).join('')}</div>`:''}</section>`;
         }).join('')}</section>`;

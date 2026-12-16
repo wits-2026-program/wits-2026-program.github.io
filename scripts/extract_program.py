@@ -104,6 +104,12 @@ def extract(path, previous):
         return result
 
     def event(eid, start, end, title, kind="event", room=None, **details):
+        # Dec 16 corrections to the original v2.2 timetable only.
+        if path.stem.endswith("_v2.2"):
+            if eid in {"registration-0", "reception"} and date == "2026-12-16" and end == "20:30":
+                end = "20:00"
+            if eid == "doctoral" and date == "2026-12-17" and room == "D-105":
+                room = "D139"
         current = dict(id=eid, date=date, start=start, end=end,
                        title=title, kind=kind, room=room)
         # These details were supplied separately and do not appear in the timetable.
@@ -135,10 +141,10 @@ def extract(path, previous):
                           "transport", note=f"Arrive by {stamp[0]}.")
                 elif value.startswith("Registration"):
                     eid = "registration-0" if len(dates) == 1 else f"registration-{day_number}"
-                    title = "Registration / Check-in" if len(dates) == 1 else "Registration"
+                    title = value.partition("(")[0].strip() if len(dates) == 1 else "Registration"
                     event(eid, *stamp, title, "registration", room_in(value))
                 elif value.startswith("Reception"):
-                    event("reception", *stamp, "Welcome Reception", "social", room_in(value))
+                    event("reception", *stamp, "Reception", "social", room_in(value))
                 elif value.startswith("Breakfast"):
                     event(f"breakfast-{day_number}", *stamp, "Breakfast", "break", room_in(value))
                 else:

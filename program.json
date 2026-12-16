@@ -2103,8 +2103,8 @@
       "id": "registration-0",
       "date": "2026-12-16",
       "start": "17:30",
-      "end": "20:30",
-      "title": "Registration / Check-in",
+      "end": "20:00",
+      "title": "Registration / Check-in Open",
       "kind": "registration",
       "room": "Hovione Atrium"
     },
@@ -2112,8 +2112,8 @@
       "id": "reception",
       "date": "2026-12-16",
       "start": "17:30",
-      "end": "20:30",
-      "title": "Welcome Reception",
+      "end": "20:00",
+      "title": "Reception",
       "kind": "social",
       "room": "Hovione Atrium"
     },
@@ -2263,7 +2263,7 @@
       "end": "17:10",
       "title": "Doctoral Student Corner",
       "kind": "event",
-      "room": "D-105"
+      "room": "D139"
     },
     {
       "id": "board",
