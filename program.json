@@ -2233,7 +2233,7 @@
       "end": "14:30",
       "title": "Keynote Speech",
       "kind": "keynote",
-      "room": "D-139",
+      "room": "D139",
       "subtitle": "The Future of Design Science Research in the Age of AI: A Personal Perspective",
       "speaker": "Alexander Tuzhilin",
       "note": "Leonard N. Stern Professor, Stern School of Business, NYU"
@@ -2339,7 +2339,7 @@
       "end": "14:30",
       "title": "Industry Panel",
       "kind": "event",
-      "room": "D-139",
+      "room": "D139",
       "subtitle": "From Pilot to Scale: Embedding AI on the Frontlines of Digital Transformation",
       "participants": [
         {

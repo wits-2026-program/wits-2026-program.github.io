@@ -70,8 +70,7 @@ def times(value):
 
 def room_in(value):
     match = re.search(r"\(([^();]+)", value)
-    value = match[1].strip() if match else None
-    return "D-139" if value == "D139" else value
+    return match[1].strip() if match else None
 
 
 def extract(path, previous):
