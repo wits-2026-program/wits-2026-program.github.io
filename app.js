@@ -297,6 +297,7 @@
   $('#type-filter').addEventListener('change',event=>{state.type=event.target.value;render();$('#type-filter').focus({preventScroll:true});});
   $('#nominee-filter').addEventListener('change',event=>{state.nominees=event.target.checked;render();});
   document.addEventListener('keydown',event=>{
+    if($('#campus-map').open)return;
     const editing=/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName);
     if(event.key==='/'&&!editing&&!$('#detail-dialog').open&&!document.body.classList.contains('filters-open')){event.preventDefault();$('#search').focus();}
     if(event.key==='Escape'&&document.body.classList.contains('filters-open')){event.preventDefault();filtersOpen(false);}

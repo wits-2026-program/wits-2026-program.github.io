@@ -10,8 +10,9 @@
   <meta property="og:image" content="https://wits-2026-program.github.io/lisbon.jpg">
   <title>WITS 2026 · Conference Program</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=20261216-panel-chair">
-  <script src="app.js?v=20261216-program-v3" defer></script>
+  <link rel="stylesheet" href="styles.css?v=20261217-map">
+  <script src="campus-map.js?v=20261217-map" defer></script>
+  <script src="app.js?v=20261217-map" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#program" data-i18n="skip">Skip to program</a>
@@ -32,7 +33,15 @@
         <p class="eyebrow">WITS 2026 <span class="eyebrow-rule"></span> LISBON, PORTUGAL</p>
         <h1 id="page-title" data-i18n="conferenceProgram">Conference Program</h1>
         <p class="hero-description">36th Workshop on Information Technologies and Systems</p>
-        <div class="hero-meta"><span><span data-icon="calendar"></span><span data-i18n="conferenceDates">16–18 December 2026</span></span><span><span data-icon="pin"></span>Nova SBE · Carcavelos Campus</span></div>
+        <div class="hero-meta">
+          <span><span data-icon="calendar"></span><span data-i18n="conferenceDates">16–18 December 2026</span></span>
+          <div class="campus-venue">
+            <span><span data-icon="pin"></span>Nova SBE · Carcavelos Campus</span>
+            <a class="campus-map-link" href="Nova-SBE-Campus-Map.png" target="_blank" rel="noopener" aria-haspopup="dialog" aria-controls="campus-map">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2zM9 3v16m6-14v16"/></svg>View Campus Map
+            </a>
+          </div>
+        </div>
       </div>
       <figure class="hero-image"><img src="lisbon.jpg" alt="Historic architecture and tiled façades in Lisbon" width="1920" height="480"><figcaption><span>WITS 2026</span><span>Lisbon, Portugal</span></figcaption></figure>
     </section>
@@ -72,6 +81,23 @@
     <footer class="site-footer"><span>WITS 2026 <span>·</span> <span data-i18n="footerLocation">16–18 December · Lisbon</span></span><a href="https://witsconf.org/wits2026-call-for-papers/" target="_blank" rel="noopener noreferrer">WITS 2026 conference website</a></footer>
   </main>
   <dialog id="detail-dialog" aria-labelledby="dialog-title"><div id="dialog-content"></div></dialog>
+  <dialog id="campus-map" aria-labelledby="campus-map-title">
+    <div class="map-header">
+      <h2 id="campus-map-title">Nova SBE Campus Map</h2>
+      <button class="icon-button" type="button" aria-label="Close map" data-map-control="close" autofocus>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg>
+      </button>
+    </div>
+    <div class="map-viewport" tabindex="0" role="group" aria-label="Campus map. Use plus or minus to zoom and arrow keys to pan.">
+      <img src="Nova-SBE-Campus-Map.png" width="2027" height="1177" alt="Nova SBE campus. Hovione Atrium (A) is on the left. WITS sessions and plenaries are in the D wing in the lower center. The Grand Auditorium foyer (F) is at the upper right." loading="lazy" draggable="false">
+    </div>
+    <div class="map-toolbar">
+      <button type="button" data-map-control="out" aria-label="Zoom out" title="Zoom out"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+      <button type="button" data-map-control="in" aria-label="Zoom in" title="Zoom in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button>
+      <button type="button" data-map-control="fit" aria-label="Fit map" title="Fit map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg></button>
+      <a href="Nova-SBE-Campus-Map.png" target="_blank" rel="noopener" aria-label="Open full image in a new tab">Open full image<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 18 6M8 6h10v10"/></svg></a>
+    </div>
+  </dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <noscript><p class="noscript-message">Please enable JavaScript to browse and search the conference program, or <a href="WITS-2026-Tentative-Program.pdf?v=20261216-v3" download="WITS 2026 Program v3.pdf" type="application/pdf">download the program (PDF)</a>.</p></noscript>
 </body>
